@@ -737,6 +737,10 @@
   margin-bottom: 26px;
 }
 
+.selectedCoursesGrid {
+  grid-template-columns: minmax(0, 430px);
+}
+
 .exploreFeaturedGrid {
   grid-template-columns: repeat(3, minmax(0, 430px));
   justify-content: space-between;

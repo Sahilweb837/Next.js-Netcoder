@@ -10,7 +10,7 @@
   color-scheme: light;
   color: var(--ink);
   background: var(--paper);
-  padding: clamp(1rem, 2.78vw, 2.5rem) 0 0;
+  padding: clamp(1rem, 2.45vw, 2.2rem) 0 0;
   font: 400 1rem/1.35 var(--body-font);
 }
 .header, .main { width: min(86.2%, 1240px); margin: 0 auto; }

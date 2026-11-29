@@ -90,7 +90,7 @@ export default function DashboardHome() {
             </Link>
           </div>
 
-          <div className={s.featuredGrid}>
+          <div className={`${s.featuredGrid} ${s.selectedCoursesGrid}`}>
             {selectedCourses.map(({ course, attendance }) => (
               <article key={course.id} className={s.moduleCard}>
                 <div className={s.moduleCardHeader}>
