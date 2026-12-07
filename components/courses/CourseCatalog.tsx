@@ -33,7 +33,10 @@ export default function CourseCatalog({ subjects }: { subjects: Subject[] }) {
   return (
     <section aria-labelledby="subjects-heading">
       <div className={styles.toolbar}>
-        <h2 id="subjects-heading">Browse subjects</h2>
+        <div>
+          <h2 id="subjects-heading">Interactive Coding Subjects &amp; Free Lessons</h2>
+          <p>Explore topic-by-topic coding tutorials, live examples, and self-check quizzes.</p>
+        </div>
         <div className={styles.filters}>
           <input type="search" aria-label="Search courses or topics" placeholder="Search courses or topics" value={query} onChange={(event) => setQuery(event.target.value)} />
           <select aria-label="Filter courses by category" value={category} onChange={(event) => setCategory(event.target.value)}>

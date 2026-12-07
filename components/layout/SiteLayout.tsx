@@ -3,10 +3,17 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-export default function SiteLayout({ header, footer, children }: { header: ReactNode; footer: ReactNode; children: ReactNode }) {
+export default function SiteLayout({
+  header,
+  footer,
+  children,
+}: {
+  header: ReactNode;
+  footer: ReactNode;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   if (
-    pathname === "/" ||
     pathname === "/login" ||
     pathname === "/signup" ||
     pathname === "/create-account" ||
@@ -15,5 +22,24 @@ export default function SiteLayout({ header, footer, children }: { header: React
   ) {
     return children;
   }
-  return <>{header}<main id="main" className="wrap">{children}</main>{footer}</>;
+
+  if (pathname === "/") {
+    return (
+      <>
+        {header}
+        <div className="wrap-full">{children}</div>
+        {footer}
+      </>
+    );
+  }
+
+  return (
+    <>
+      {header}
+      <main id="main" className="wrap">
+        {children}
+      </main>
+      {footer}
+    </>
+  );
 }

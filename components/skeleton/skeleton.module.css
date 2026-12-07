@@ -19,303 +19,303 @@
   border: 0;
 }
 
-.shimmerLight {
-  background: linear-gradient(90deg, #edeae7 25%, #f7f5f3 50%, #edeae7 75%);
+.sk {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ededed 25%, #f7f7f7 50%, #ededed 75%);
   background-size: 200% 100%;
-  animation: publicShimmer 1.35s linear infinite;
+  animation: publicShimmer 1.3s ease-in-out infinite;
 }
 
-.shimmerAccent {
-  background: linear-gradient(90deg, #ffdcd3 25%, #fff0ec 50%, #ffdcd3 75%);
+.skOrange {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ffd8ce 25%, #fff0ec 50%, #ffd8ce 75%);
   background-size: 200% 100%;
-  animation: publicShimmer 1.35s linear infinite;
-}
-
-.shimmerDark {
-  background: linear-gradient(90deg, #2d2320 25%, #3b2f2b 50%, #2d2320 75%);
-  background-size: 200% 100%;
-  animation: publicShimmer 1.35s linear infinite;
+  animation: publicShimmer 1.3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmerLight,
-  .shimmerAccent,
-  .shimmerDark {
+  .sk,
+  .skOrange {
     animation: none;
   }
 }
 
-/* Home skeleton matches home.module.css artboard card geometry */
-:global(html):has(.homeSkel) {
-  color-scheme: light;
-  background: #f9f9f8;
-}
-
-:global(body):has(.homeSkel) {
-  --unit: min(calc(100vw / 516), calc(100dvh / 366));
-  height: 100dvh;
-  min-height: 0;
-  overflow: clip;
-  padding-block: 4.1dvh 3.9dvh;
-  background: radial-gradient(ellipse 88% 65% at 50% 105%, #ff5532 38%, #ff977f 65%, transparent 100%), #f9f9f8;
-}
-
-:global(.site-frame):has(.homeSkel) {
-  width: min(86%, calc(550 * var(--unit)));
-  height: 100%;
-  min-height: 0;
-  margin-inline: auto;
-  border: 1px solid #d1cecb;
-  border-radius: calc(29 * var(--unit));
-  background: linear-gradient(180deg, #fff 0%, #fdfcfb 34%, #fcf6f2 70%, #f9e4da 100%);
-}
-
-:global(.site-frame):has(.homeSkel) :global(.wrap) {
-  width: 83.3%;
-}
-
-:global(.site-frame):has(.homeSkel) header {
-  border: 0;
-}
-
-:global(.site-frame):has(.homeSkel) footer,
-:global(.site-frame):has(.homeSkel) :global(.wordmark) {
-  display: none;
-}
-
-:global(.site-frame):has(.homeSkel) main {
+/* Shared Layout Wrappers Matching Homepage, Courses, Studio & Learning */
+.pageStack {
   display: grid;
-  align-content: center;
-  min-height: 0;
-  padding: 0;
+  gap: 2.25rem;
+  padding-top: 0.75rem;
 }
 
-.homeSkel {
-  width: 100%;
+.heroBlock {
   display: grid;
-  gap: 20px;
+  gap: 1.15rem;
+  padding: 1.5rem 0 0.5rem;
 }
 
-.homeIntroSkel {
+.heroFinderSplit {
   display: grid;
-  justify-items: center;
-  gap: 12px;
-}
-
-.homeChoicesSkel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
-}
-
-.homeCardSkel {
-  border: 1px solid #e1dedb;
-  border-radius: 20px;
-  background: #faf9f8;
-  padding: clamp(18px, 2.4vw, 28px);
-  min-height: clamp(220px, 34vh, 320px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Light Studio container match for /courses, /services, /who-we-are, /resources, /blogs */
-:global(body):has(.studioSkel),
-:global(body):has(.blogSkel) {
-  color-scheme: light;
-  background: #f7f5f2;
-}
-
-:global(.site-frame):has(.studioSkel),
-:global(.site-frame):has(.blogSkel) {
-  color: #292521;
-  background: #ffffff;
-}
-
-:global(.site-frame):has(.studioSkel) header,
-:global(.site-frame):has(.blogSkel) header {
-  border-color: #eee8e2;
-  background: #ffffff;
-}
-
-:global(.site-frame):has(.studioSkel) :global(.menu-trigger),
-:global(.site-frame):has(.blogSkel) :global(.menu-trigger) {
-  color: #292521;
-  border-color: #e7ddd6;
-  background: #fff8f4;
-}
-
-.studioSkel,
-.blogSkel {
-  width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 20px 0 36px;
-  display: grid;
-  gap: 24px;
-}
-
-.heroSplitSkel {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 64px);
-  align-items: center;
-  padding-block: clamp(18px, 4vw, 44px);
-}
-
-.heroStackSkel {
-  display: grid;
-  gap: 14px;
-}
-
-.cardBoxSkel {
-  border: 1px solid #eae5df;
-  border-radius: 16px;
-  background: #faf8f6;
-  padding: clamp(18px, 2.4vw, 28px);
-  display: grid;
-  gap: 12px;
-}
-
-.featureBoxSkel {
-  border: 1px solid #f3cebc;
-  border-radius: 16px;
-  background: #fff4ec;
-  padding: clamp(18px, 2.5vw, 30px);
-  min-height: 220px;
-  display: grid;
-  gap: 12px;
-  align-content: center;
-}
-
-.toolbarSkel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding-block: 16px;
-  border-block: 1px solid #eae5df;
-}
-
-.gridThreeSkel {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.gridTwoSkel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.resourcesSplitSkel {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
 }
 
-/* Learning paper canvas match for /learning */
-.learningSkelWrap {
-  padding-block: clamp(28px, 5vw, 60px);
+.statsGrid {
   display: grid;
-  gap: clamp(24px, 4vw, 44px);
-}
-
-.learningHeroSkel {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-
-.learningPanelSkel {
-  background: #ffffff;
-  border-radius: clamp(24px, 4vw, 48px);
-  padding: clamp(24px, 4vw, 56px);
-  display: grid;
-  grid-template-columns: 1fr 2fr 2fr;
-  gap: 18px;
-}
-
-.learningFormatPhotoSkel {
-  grid-row: span 2;
-  min-height: 300px;
-  border-radius: 26px;
-}
-
-.learningFormatCardSkel {
-  border: 1px solid #e6e6e6;
-  background: #f8f8f8;
-  border-radius: 24px;
-  padding: 22px;
-  min-height: 150px;
-  display: grid;
-  gap: 10px;
-}
-
-/* Shapes */
-.skelPill {
-  height: 28px;
-  border-radius: 999px;
-}
-
-.skelTitleLg {
-  height: clamp(36px, 4.8vw, 56px);
-  border-radius: 10px;
-}
-
-.skelTitleMd {
-  height: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid #e4e5e5;
   border-radius: 8px;
+  background: #f7f7f7;
 }
 
-.skelLine {
-  height: 14px;
-  border-radius: 6px;
+.statCell {
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  gap: 0.45rem;
 }
 
-.skelBtn {
-  height: 44px;
-  border-radius: 9px;
+.statCell + .statCell {
+  border-left: 1px solid #e4e5e5;
 }
 
-.skelBtnRow {
+.controlsBar {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e4e5e5;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.tabsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow: hidden;
+}
+
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.heroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: 1.25rem 2rem;
+  border-bottom: 1px solid #e4e5e5;
+}
+
+.cardFrame {
+  border: 1px solid #e4e5e5;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardPad {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.thumbAspect {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid #e4e5e5;
+}
+
+.readingWrap {
+  max-width: 800px;
+  margin: 0.5rem auto 2rem;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.lessonRows {
+  border: 1px solid #e4e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lessonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+}
+
+.lessonRow + .lessonRow {
+  border-top: 1px solid #e4e5e5;
+}
+
+.resourcesSplit {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.learningWrap {
+  padding-block: 2rem 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.learningPanel {
+  background: #ffffff;
+  border: 1px solid #e4e5e5;
+  border-radius: 20px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.6fr;
+  gap: 1rem;
+}
+
+.learningPhoto {
+  grid-row: span 2;
+  min-height: 280px;
+  border-radius: 16px;
+}
+
+.rowFlex {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
-@media (max-width: 900px) {
-  .gridThreeSkel {
+.betweenRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Primitives */
+.badge {
+  width: 220px;
+  max-width: 80%;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.h1 {
+  width: min(640px, 92%);
+  height: clamp(38px, 5vw, 54px);
+}
+
+.h2 {
+  width: min(380px, 75%);
+  height: 30px;
+}
+
+.h3 {
+  width: 78%;
+  height: 22px;
+}
+
+.line {
+  width: 100%;
+  height: 14px;
+}
+
+.lineMed {
+  width: 72%;
+  height: 14px;
+}
+
+.lineShort {
+  width: 44%;
+  height: 13px;
+}
+
+.btn {
+  width: 158px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.btnSm {
+  flex: 1;
+  height: 38px;
+  border-radius: 6px;
+}
+
+.tabChip {
+  width: 102px;
+  height: 36px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.inputBox {
+  width: 260px;
+  max-width: 100%;
+  height: 40px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1024px) {
+  .heroFinderSplit {
+    grid-template-columns: 1fr;
+  }
+  .gridThree {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .learningPanelSkel {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .statCell:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid #e4e5e5;
+  }
+  .statCell:nth-child(4) {
+    border-top: 1px solid #e4e5e5;
+  }
+  .learningPanel {
     grid-template-columns: 1fr 1fr;
   }
-  .learningFormatPhotoSkel {
+  .learningPhoto {
     grid-column: span 2;
     grid-row: span 1;
     min-height: 200px;
   }
-  .resourcesSplitSkel {
+  .resourcesSplit {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 720px) {
-  .homeChoicesSkel,
-  .heroSplitSkel,
-  .gridThreeSkel,
-  .gridTwoSkel,
-  .learningPanelSkel {
+@media (max-width: 680px) {
+  .gridThree,
+  .gridTwo,
+  .heroSplit,
+  .statsGrid,
+  .learningPanel {
     grid-template-columns: 1fr;
   }
-  .learningFormatPhotoSkel {
-    grid-column: span 1;
+  .statCell + .statCell {
+    border-left: 0;
+    border-top: 1px solid #e4e5e5;
   }
-  .homeCardSkel {
-    min-height: 140px;
+  .learningPhoto {
+    grid-column: span 1;
   }
 }
