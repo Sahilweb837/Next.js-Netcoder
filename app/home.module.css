@@ -3639,12 +3639,7 @@
 
 .referenceHeroTitle span {
   display: inline-block;
-  padding: 0 .09em .025em;
-  border-radius: .2em;
-  background: var(--brand-orange-soft);
   color: var(--light-on-surface);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .referenceHeroDescription {
