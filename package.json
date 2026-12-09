@@ -16,7 +16,9 @@
   "dependencies": {
     "@fontsource-variable/azeret-mono": "^5.3.0",
     "@fontsource-variable/outfit": "^5.3.0",
-    "next": "^16.4.6",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "next": "^16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

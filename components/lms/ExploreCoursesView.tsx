@@ -167,7 +167,7 @@ export default function ExploreCoursesView({ embedded = false }: { embedded?: bo
               </button>
             </div>
           ) : (
-            <div className={s.exploreGrid}>
+            <div className={s.exploreGrid} data-scroll-stagger={embedded ? "" : undefined}>
               {visibleCourses.map((course) => {
                 const isSelected = Boolean(session.account.enrolled[course.id]);
                 const totalClasses = getCourseTotalClasses(course);

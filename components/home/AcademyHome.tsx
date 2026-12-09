@@ -2,165 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import {
   ArrowForwardIcon,
   CampaignIcon,
   CheckCircleIcon,
   CodeBlocksIcon,
-  GroupsIcon,
   LocationPinIcon,
   MailIcon,
   PsychologyIcon,
   QueryStatsIcon,
   ShieldLockIcon,
-  TerminalIcon,
-  WorkspacePremiumIcon,
 } from "./AcademyIcons";
 import { INDUSTRY_LOGOS, PLACEMENT_LOGOS } from "./CompanyLogos";
-import ExploreCoursesView from "@/components/lms/ExploreCoursesView";
 import styles from "@/app/home.module.css";
 
-const CAMPUS_PROGRAM_GROUPS = [
-  {
-    label: "Design & Multimedia Courses",
-    courses: ["Graphic Designing", "Web Designing", "UI & UX Design", "2D/3D Animation", "Motion Graphics", "Graphics & Web Designing", "Digital Content Creator", "Auto CAD"],
-  },
-  {
-    label: "CMS & Web Technologies Courses",
-    courses: ["Web Development", "Full Stack Development", "MERN Stack", "MEAN Stack", "PHP Training", "WordPress"],
-  },
-  {
-    label: "Digital Marketing Courses",
-    courses: ["Digital Marketing", "Social Media Marketing", "SEO Course"],
-  },
-  {
-    label: "Professional Training Courses",
-    courses: ["Data Science & Business Analytics", "Data Science & Machine Learning", "Data Analytics", "Complete Cyber Security Course", "Ethical Hacking", "Software Engineering With Python"],
-  },
-  {
-    label: "Additional Courses",
-    courses: ["System Design & Operating Systems", "Algorithm & Data Structures In Python", "DevOps Course"],
-  },
-];
-
-const ONLINE_PROGRAMS = ["Full Stack & Apps", "Digital Marketing", "Data Science", "Data Analytics", "Ethical Hacking"];
-
-type ProgramGroup = { label: string; courses: string[] };
-
-function ProgramPicker({
-  value,
-  groups,
-  onChange,
-}: {
-  value: string;
-  groups: ProgramGroup[];
-  onChange: (course: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const pickerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const optionsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    function handlePointerDown(event: PointerEvent) {
-      if (event.target instanceof Node && !pickerRef.current?.contains(event.target)) {
-        setOpen(false);
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (open) optionsRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-  }, [open]);
-
-  function moveOptionFocus(event: ReactKeyboardEvent<HTMLDivElement>) {
-    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
-    const options = Array.from(optionsRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
-    if (!options.length) return;
-    event.preventDefault();
-    const currentIndex = options.indexOf(document.activeElement as HTMLButtonElement);
-    const nextIndex = event.key === "Home"
-      ? 0
-      : event.key === "End"
-        ? options.length - 1
-        : (currentIndex + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
-    options[nextIndex].focus();
-  }
-
-  return (
-    <div className={`${styles.formField} ${styles.programPicker}`} ref={pickerRef}>
-      <label id="hero-course-label">Select Program</label>
-      <button
-        type="button"
-        ref={triggerRef}
-        className={styles.programPickerTrigger}
-        aria-labelledby="hero-course-label hero-course-current"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls="hero-course-options"
-        onClick={() => setOpen((isOpen) => !isOpen)}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowDown" && !open) {
-            event.preventDefault();
-            setOpen(true);
-          }
-        }}
-      >
-        <span id="hero-course-current">{value}</span>
-        <span className={styles.programPickerChevron} aria-hidden="true" />
-      </button>
-      {open && (
-        <div
-          id="hero-course-options"
-          ref={optionsRef}
-          className={styles.programPickerMenu}
-          role="listbox"
-          aria-labelledby="hero-course-label"
-          onKeyDown={moveOptionFocus}
-        >
-          {groups.map((group) => (
-            <div key={group.label} role="group" aria-label={group.label} className={styles.programPickerGroup}>
-              <p>{group.label}</p>
-              {group.courses.map((course) => (
-                <button
-                  key={course}
-                  type="button"
-                  role="option"
-                  aria-selected={value === course}
-                  className={styles.programPickerOption}
-                  onClick={() => {
-                    onChange(course);
-                    setOpen(false);
-                    triggerRef.current?.focus();
-                  }}
-                >
-                  {course}
-                </button>
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+gsap.registerPlugin(useGSAP);
 
 const CAREER_DOMAINS: Array<{
   title: string;
@@ -206,6 +66,99 @@ const CAREER_DOMAINS: Array<{
   },
 ];
 
+const MENTORSHIP_PROGRAMS = [
+  {
+    label: "Full Stack + AI",
+    title: "Full Stack Development with AI Engineering",
+    description: "Build modern web applications with React, Next.js, backend APIs, databases, and practical AI features.",
+    outcomes: ["Mentor-led sessions", "Portfolio projects", "Interview preparation"],
+    duration: "24-week track",
+    href: "/fullstack-web-development",
+  },
+  {
+    label: "Data & Analytics",
+    title: "Data Science & Business Analytics",
+    description: "Learn to work with Python, SQL, dashboards, and real datasets through guided analysis projects.",
+    outcomes: ["Python and SQL", "Business dashboards", "Project reviews"],
+    duration: "Mentored learning track",
+    href: "/data-science-online",
+  },
+  {
+    label: "Digital Marketing",
+    title: "Digital Marketing",
+    description: "Plan and measure campaigns across search, social, and performance channels with hands-on practice.",
+    outcomes: ["SEO and content", "Google and Meta Ads", "Campaign analytics"],
+    duration: "Mentored learning track",
+    href: "/digital-marketing-online",
+  },
+  {
+    label: "Cyber Security",
+    title: "Cyber Security & Ethical Hacking",
+    description: "Build a foundation in network security, vulnerability testing, and defensive security workflows.",
+    outcomes: ["Guided security labs", "Vulnerability testing", "SOC fundamentals"],
+    duration: "Mentored learning track",
+    href: "/cyber-security",
+  },
+  {
+    label: "Design",
+    title: "Graphic, Web & UI/UX Design",
+    description: "Practice visual design, web layouts, and user experience through critiques and portfolio projects.",
+    outcomes: ["Design fundamentals", "Web and UI practice", "Portfolio feedback"],
+    duration: "Mentored learning track",
+    href: "/graphic-and-web-designing",
+  },
+];
+
+const QUIZ_DOMAINS = [
+  {
+    label: "Build products people use",
+    program: "Full Stack Development with AI Engineering",
+    href: "/fullstack-web-development",
+    resultCopy: "You like turning ideas into working products. This track takes you from your first component to a deployed app with AI features.",
+    outcomes: ["Mentor-led build sprints", "Portfolio-ready projects", "Interview preparation"],
+  },
+  {
+    label: "Make sense of messy data",
+    program: "Data Science & Business Analytics",
+    href: "/data-science-online",
+    resultCopy: "You enjoy spotting patterns and explaining what they mean. This track pairs Python and SQL with dashboards and real datasets.",
+    outcomes: ["Python, SQL and dashboards", "Real dataset projects", "Business storytelling"],
+  },
+  {
+    label: "Defend systems from attacks",
+    program: "Cyber Security & Ethical Hacking",
+    href: "/cyber-security",
+    resultCopy: "You want to understand how systems break and how to protect them. This track is built around hands-on labs and defensive workflows.",
+    outcomes: ["Guided security labs", "Vulnerability testing", "SOC fundamentals"],
+  },
+  {
+    label: "Grow brands with campaigns",
+    program: "Digital Marketing",
+    href: "/digital-marketing-online",
+    resultCopy: "You like connecting products with the right audience. This track covers search, paid social, and the numbers behind every campaign.",
+    outcomes: ["SEO and content strategy", "Google and Meta Ads", "Campaign analytics"],
+  },
+  {
+    label: "Design experiences people love",
+    program: "Graphic, Web & UI/UX Design",
+    href: "/graphic-and-web-designing",
+    resultCopy: "You notice the details others miss. This track sharpens visual craft, web layouts, and user experience through real critiques.",
+    outcomes: ["UI/UX fundamentals", "Design critiques", "Case-study portfolio"],
+  },
+];
+
+const QUIZ_FORMATS = [
+  "Live online cohort",
+  "Dharamshala campus",
+  "Mentor-guided, self-paced",
+];
+
+const QUIZ_TIMES = [
+  "5–8 hours / week",
+  "10–15 hours / week",
+  "20+ hours / week",
+];
+
 const REVIEWS = [
   {
     track: "Full Stack AI",
@@ -245,28 +198,32 @@ const ALUMNI_STORIES = [
   {
     name: "Ananya Thakur",
     before: "B.Tech Graduate",
-    after: "Frontend Dev · Razorpay",
+    role: "Frontend Developer",
+    company: "Razorpay",
     quote: "Transitioned from college projects to shipping production React apps in 24 weeks.",
     image: "/images/academy/alumni-ananya.jpg",
   },
   {
     name: "Rohan Katoch",
     before: "Operations Associate",
-    after: "Data Analyst · Swiggy",
+    role: "Data Analyst",
+    company: "Swiggy",
     quote: "Built 12 SQL and Power BI dashboards with mentor critiques before placement.",
     image: "/images/academy/mentor-sandeep.jpg",
   },
   {
     name: "Meera Rana",
     before: "Content Freelancer",
-    after: "Growth Lead · Nykaa",
+    role: "Growth Lead",
+    company: "Nykaa",
     quote: "Managed real Meta and Google ad budgets during Netcoder’s live growth sprint.",
     image: "/images/academy/alumni-meera.jpg",
   },
   {
     name: "Karan Dogra",
     before: "IT Support Trainee",
-    after: "SOC Analyst · Infosys",
+    role: "SOC Analyst",
+    company: "Infosys",
     quote: "Hands-on OWASP and SIEM security labs turned theory into daily job confidence.",
     image: "/images/academy/alumni-karan.jpg",
   },
@@ -309,12 +266,11 @@ const MENTORS = [
 
 export default function AcademyHome() {
 
+  const homepageRef = useRef<HTMLDivElement>(null);
 
-  const [demoName, setDemoName] = useState("");
-  const [demoPhone, setDemoPhone] = useState("");
-  const [demoMode, setDemoMode] = useState("Offline / Classroom");
-  const [demoCourse, setDemoCourse] = useState(CAMPUS_PROGRAM_GROUPS[0].courses[0]);
-  const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [activeMentorship, setActiveMentorship] = useState(0);
+  const [activeCareerDomain, setActiveCareerDomain] = useState(0);
+  const [campusMode, setCampusMode] = useState<"campus" | "online">("campus");
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalHeading, setModalHeading] = useState("Request a Callback");
@@ -322,8 +278,16 @@ export default function AcademyHome() {
   const [modalName, setModalName] = useState("");
   const [modalPhone, setModalPhone] = useState("");
   const [modalSubmitted, setModalSubmitted] = useState(false);
+  const [activeAlumniIndex, setActiveAlumniIndex] = useState(0);
+
+  const [quizStep, setQuizStep] = useState(0);
+  const [quizComplete, setQuizComplete] = useState(false);
+  const [quizDomainIndex, setQuizDomainIndex] = useState(0);
+  const [quizFormat, setQuizFormat] = useState("");
+  const [quizTime, setQuizTime] = useState("");
 
   const alumniTrackRef = useRef<HTMLDivElement>(null);
+  const activeAlumniIndexRef = useRef(0);
 
   useEffect(() => {
     if (!modalOpen) return;
@@ -341,208 +305,245 @@ export default function AcademyHome() {
     setModalOpen(true);
   }
 
-  function handleDemoSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!demoName.trim() || !/^\d{10}$/.test(demoPhone)) return;
-    setDemoSubmitted(true);
-  }
-
   function handleModalSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!modalName.trim() || !/^\d{10}$/.test(modalPhone)) return;
     setModalSubmitted(true);
   }
 
-  function scrollAlumni(direction: -1 | 1) {
-    const el = alumniTrackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * 340, behavior: "smooth" });
+  function restartQuiz() {
+    setQuizStep(0);
+    setQuizComplete(false);
+    setQuizDomainIndex(0);
+    setQuizFormat("");
+    setQuizTime("");
   }
 
+  const quizDomain = QUIZ_DOMAINS[quizDomainIndex];
+
+  function scrollAlumni(direction: -1 | 1) {
+    const nextIndex = Math.max(0, Math.min(ALUMNI_STORIES.length - 1, activeAlumniIndexRef.current + direction));
+    activeAlumniIndexRef.current = nextIndex;
+    setActiveAlumniIndex(nextIndex);
+    animateAlumniTo(nextIndex);
+  }
+
+  function goToAlumni(index: number) {
+    activeAlumniIndexRef.current = index;
+    setActiveAlumniIndex(index);
+    animateAlumniTo(index);
+  }
+
+  function syncActiveAlumni() {
+    const track = alumniTrackRef.current;
+    if (!track) return;
+    const trackLeft = track.getBoundingClientRect().left;
+    const cards = Array.from(track.children) as HTMLElement[];
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - trackLeft);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+    if (closestIndex !== activeAlumniIndexRef.current) {
+      activeAlumniIndexRef.current = closestIndex;
+      setActiveAlumniIndex(closestIndex);
+    }
+  }
+
+  const activeDomain = CAREER_DOMAINS[activeCareerDomain];
+
+  const { contextSafe } = useGSAP(() => {
+    const root = homepageRef.current;
+    if (!root) return;
+
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const hero = gsap.timeline({ defaults: { ease: "power2.out" } });
+      hero
+        .fromTo("[data-hero-copy]", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.65 })
+        .fromTo("[data-hero-visual]", { autoAlpha: 0, scale: 0.975 }, { autoAlpha: 1, scale: 1, duration: 0.8 }, "-=0.32");
+
+      gsap.utils.toArray<HTMLElement>("[data-scroll-reveal]", root).forEach((section) => {
+        gsap.fromTo(section,
+          { autoAlpha: 0, y: 28 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72,
+            ease: "power2.out",
+            scrollTrigger: { trigger: section, start: "top 88%", once: true },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-scroll-stagger]", root).forEach((group) => {
+        const items = Array.from(group.children).filter((item): item is HTMLElement => item instanceof HTMLElement);
+        if (!items.length) return;
+        gsap.fromTo(items,
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.075,
+            ease: "power2.out",
+            scrollTrigger: { trigger: group, start: "top 90%", once: true },
+          },
+        );
+      });
+    });
+
+    return () => motion.revert();
+  }, { scope: homepageRef });
+
+  const animateAlumniTo = contextSafe((index: number) => {
+    const track = alumniTrackRef.current;
+    const card = track?.children[index];
+    if (!track || !(card instanceof HTMLElement)) return;
+    const scrollTarget = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.to(track, {
+      scrollLeft: scrollTarget,
+      duration: reduceMotion ? 0 : 0.68,
+      ease: "power3.inOut",
+      overwrite: true,
+    });
+  });
+
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={homepageRef}>
       <main id="main">
-        <section className={styles.academyHero} aria-labelledby="hero-title">
+        <section className={`${styles.academyHero} ${styles.referenceHero}`} aria-labelledby="hero-title">
           <div className={styles.container}>
-            <div className={styles.heroGrid}>
-              <div className={styles.heroLeft}>
-                <p className={styles.heroLocation}><span>4.9 ★</span> Dharamshala &amp; Online</p>
-                <h1 id="hero-title" className={styles.heroHeading}>
-                  Build projects.<br />Build your <em>career.</em>
-                </h1>
-                <p className={styles.heroSubtitle}>
-                  Work on live client projects with industry mentors. Build a portfolio and prepare for interviews, online or at our Dharamshala campus.
-                </p>
-                <div className={styles.heroActions}>
-                  <a href="#domains-heading" className={styles.btnPrimary}>Explore programs <ArrowForwardIcon className={styles.iconSm} /></a>
-                  <a href="#campus" className={styles.heroCampusLink}>Visit our campus &rarr;</a>
-                </div>
-                <div className={styles.heroStatsGrid}>
-                  <div className={styles.heroStatTile}>
-                    <GroupsIcon className={styles.statIcon} />
-                    <div>
-                      <p className={styles.statNum}>45,000+</p>
-                      <p className={styles.statLabel}>Learners Trained</p>
-                    </div>
-                  </div>
-                  <div className={styles.heroStatTile}>
-                    <TerminalIcon className={styles.statIcon} />
-                    <div>
-                      <p className={styles.statNum}>650+</p>
-                      <p className={styles.statLabel}>Live Projects &amp; Cohorts</p>
-                    </div>
-                  </div>
-                  <div className={styles.heroStatTile}>
-                    <WorkspacePremiumIcon className={styles.statIcon} />
-                    <div>
-                      <p className={styles.statNum}>1:1</p>
-                      <p className={styles.statLabel}>Mentor &amp; Internship Prep</p>
-                    </div>
-                  </div>
-                </div>
+            <div className={styles.referenceHeroCopy} data-hero-copy>
+              <p className={styles.referenceHeroEyebrow}>Netcoder Tech Academy <span>|</span> Dharamshala &amp; Online</p>
+              <h1 id="hero-title" className={styles.referenceHeroTitle}>
+                Upgrade <span>Your Future</span><br />with IT Skills
+              </h1>
+              <p className={styles.referenceHeroDescription}>
+                Build in-demand skills with hands-on courses, experienced mentors, and projects shaped around real work.
+              </p>
+              <a href="/courses" className={styles.referenceHeroButton}>
+                Get started <ArrowForwardIcon className={styles.iconSm} />
+              </a>
+              <nav className={styles.heroSkillChips} aria-label="Explore skills">
+                {["UI/UX Design", "Software Testing", "Web Development", "Cyber Security", "Data Analytics", "Digital Marketing", "Python", "DevOps"].map((skill) => (
+                  <a href="/courses" key={skill}>{skill}</a>
+                ))}
+              </nav>
+            </div>
 
-              </div>
-
-              <aside className={styles.heroRight} aria-labelledby="demo-form-title">
-                <div className={styles.demoCard}>
-                  <div>
-                    <h2 id="demo-form-title" className={styles.demoTitle}>
-                      Book a free demo class
-                    </h2>
-                    <p className={styles.demoSubtitle}>
-                      Choose a program and tell us how to reach you.
-                    </p>
-                  </div>
-
-                  {demoSubmitted ? (
-                    <div className={styles.formSuccessBox} role="status">
-                      <div className={styles.successHeader}>
-                        <CheckCircleIcon className={styles.iconMd} />
-                        <h3>Demo Request Confirmed!</h3>
-                      </div>
-                      <p>
-                        Thanks {demoName}! Our Netcoder academic counselor will contact you shortly on {demoPhone} with
-                        your {demoMode} demo slot.
-                      </p>
-                      <div className={styles.successActions}>
-                        <Link href="/login" className={styles.btnPrimarySm}>
-                          Open Student LMS &rarr;
-                        </Link>
-                        <button
-                          type="button"
-                          className={styles.linkResetBtn}
-                          onClick={() => setDemoSubmitted(false)}
-                        >
-                          Submit another inquiry
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleDemoSubmit} className={styles.demoForm}>
-                      <div className={styles.formField}>
-                        <label htmlFor="hero-name">Full Name</label>
-                        <input
-                          id="hero-name"
-                          type="text"
-                          required
-                          placeholder="Enter your name"
-                          value={demoName}
-                          onChange={(e) => setDemoName(e.target.value.replace(/[^\p{L}\p{M} ]/gu, ""))}
-                        />
-                      </div>
-
-                      <div className={styles.formRowTwo}>
-                        <div className={styles.formField}>
-                          <label htmlFor="hero-phone">Phone (+91)</label>
-                          <input
-                            id="hero-phone"
-                            type="tel"
-                            inputMode="numeric"
-                            maxLength={10}
-                            pattern="[0-9]{10}"
-                            title="Enter a 10-digit phone number"
-                            required
-                            placeholder="9876543210"
-                            value={demoPhone}
-                            onChange={(e) => setDemoPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                          />
-                        </div>
-                        <div className={styles.formField}>
-                          <label htmlFor="hero-mode">Preferred Mode</label>
-                          <select
-                            id="hero-mode"
-                            value={demoMode}
-                            onChange={(e) => {
-                              const mode = e.target.value;
-                              setDemoMode(mode);
-                              setDemoCourse(mode === "Offline / Classroom" ? CAMPUS_PROGRAM_GROUPS[0].courses[0] : ONLINE_PROGRAMS[0]);
-                            }}
-                          >
-                            <option>Offline / Classroom</option>
-                            <option>Online (Live)</option>
-                            <option>Hybrid</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <ProgramPicker
-                        value={demoCourse}
-                        groups={demoMode === "Offline / Classroom"
-                          ? CAMPUS_PROGRAM_GROUPS
-                          : [{ label: "Online Professional Courses", courses: ONLINE_PROGRAMS }]}
-                        onChange={setDemoCourse}
-                      />
-
-                      <button type="submit" className={styles.btnPrimaryFull}>
-                        <span>Book Free Demo Class</span>
-                        <ArrowForwardIcon className={styles.iconSm} />
-                      </button>
-                    </form>
-                  )}
-                </div>
-              </aside>
+            <div className={styles.heroBento} data-hero-visual>
+              <figure className={`${styles.heroBentoPhoto} ${styles.heroBentoStudent}`}>
+                <Image src="/site-assets/images/netcoder classroom.webp" alt="Students learning together in a Netcoder classroom" fill priority sizes="(max-width: 700px) 45vw, 22vw" />
+                <figcaption>Learn together. Build with confidence.</figcaption>
+              </figure>
+              <article className={`${styles.heroBentoStat} ${styles.heroBentoLearners}`}>
+                <strong>45,000+</strong><span>learners trained</span>
+              </article>
+              <figure className={`${styles.heroBentoPhoto} ${styles.heroBentoWorkshop}`}>
+                <Image src="/site-assets/images/Internship-Students.webp" alt="Netcoder learners celebrating their course projects" fill sizes="(max-width: 700px) 50vw, 28vw" />
+              </figure>
+              <article className={`${styles.heroBentoStat} ${styles.heroBentoMentors}`}>
+                <strong>1:1</strong><span>mentor guidance</span>
+              </article>
+              <a href="/courses" className={styles.heroBentoCta}>
+                <span>Find your next step</span>
+                <strong>Choose a course that moves you forward.</strong>
+                <span className={styles.heroBentoCtaLink}>Explore courses <ArrowForwardIcon className={styles.iconSm} /></span>
+              </a>
             </div>
           </div>
         </section>
 
-
+        <section className={styles.programSpotlightSection} aria-labelledby="mentorship-heading" data-scroll-reveal>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.partnersEyebrow}>Mentorship programs</span>
+              <h2 id="mentorship-heading" className={styles.sectionTitle}>Choose a track. Build real skills.</h2>
+              <p className={styles.sectionSubtitle}>Explore guided programs shaped around practical work and the next step you want to take.</p>
+            </div>
+            <div className={styles.programSpotlightTabs} role="group" aria-label="Mentorship program tracks">
+              {MENTORSHIP_PROGRAMS.map((program, index) => (
+                <button
+                  key={program.label}
+                  type="button"
+                  aria-pressed={activeMentorship === index}
+                  className={activeMentorship === index ? styles.programSpotlightTabActive : styles.programSpotlightTab}
+                  onClick={() => setActiveMentorship(index)}
+                >
+                  {program.label}
+                </button>
+              ))}
+            </div>
+            <article className={styles.programSpotlightCard} aria-live="polite">
+              <div className={styles.programSpotlightCopy}>
+                <span className={styles.programSpotlightKicker}>Netcoder mentorship</span>
+                <h3>{MENTORSHIP_PROGRAMS[activeMentorship].title}</h3>
+                <p>{MENTORSHIP_PROGRAMS[activeMentorship].description}</p>
+                <ul>
+                  {MENTORSHIP_PROGRAMS[activeMentorship].outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+                </ul>
+                <div className={styles.programSpotlightActions}>
+                  <Link href={MENTORSHIP_PROGRAMS[activeMentorship].href} className={styles.btnPrimary}>Explore this program <ArrowForwardIcon className={styles.iconSm} /></Link>
+                  <span>{MENTORSHIP_PROGRAMS[activeMentorship].duration}</span>
+                </div>
+              </div>
+              <div className={styles.programBlueprint} aria-hidden="true">
+                <span>LEARNING PATH</span>
+                {MENTORSHIP_PROGRAMS[activeMentorship].outcomes.map((outcome, index) => (
+                  <div key={outcome}><b>0{index + 1}</b><strong>{outcome}</strong></div>
+                ))}
+                <span className={styles.blueprintFooter}>NETCODER · DHARAMSHALA + ONLINE</span>
+              </div>
+            </article>
+          </div>
+        </section>
 
         {/* 3. Explore Top Career Domains */}
-        <section className={styles.sectionSubtle} aria-labelledby="domains-heading">
+        <section className={styles.sectionSubtle} aria-labelledby="domains-heading" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <h2 id="domains-heading" className={styles.sectionTitle}>
-                Explore Top Career Domains
+                Explore career paths
               </h2>
               <p className={styles.sectionSubtitle}>
-                Discover structured career tracks designed around real hiring demand across India&apos;s tech &amp; digital ecosystem.
+                  Compare the skills used across technology, data, security, and marketing, then explore a related Netcoder program.
               </p>
             </div>
 
-            <div className={styles.domainsGrid}>
-              {CAREER_DOMAINS.slice(0, 4).map(({ title, desc, skills, courseId, Icon }) => (
-                <Link
-                  key={title}
-                  className={styles.domainCard}
-                  href={`/courses#program-${courseId}`}
+            <div className={styles.careerTabs} role="group" aria-label="Career paths">
+              {CAREER_DOMAINS.map((domain, index) => (
+                <button
+                  key={domain.title}
+                  type="button"
+                  aria-pressed={activeCareerDomain === index}
+                  className={activeCareerDomain === index ? styles.careerTabActive : styles.careerTab}
+                  onClick={() => setActiveCareerDomain(index)}
                 >
-                  <div className={styles.domainCardTop}>
-                    <span className={styles.iconSquare}>
-                      <Icon className={styles.domainIcon} />
-                    </span>
-                    <h3>{title}</h3>
-                    <p>{desc}</p>
-                    <div className={styles.domainSkills} aria-label="Key skills">
-                      {skills.map((skill) => <span key={skill}>{skill}</span>)}
-                    </div>
-                  </div>
-                  <span className={styles.domainAction}>
-                    <span>See Programs</span>
-                    <ArrowForwardIcon className={styles.iconXs} />
-                  </span>
-                </Link>
+                  {domain.title}
+                </button>
               ))}
             </div>
+            <article className={styles.careerPanel} aria-live="polite">
+              <span className={styles.iconSquare}><activeDomain.Icon className={styles.domainIcon} /></span>
+              <div className={styles.careerPanelCopy}>
+                <span className={styles.programSpotlightKicker}>Explore the field</span>
+                <h3>{activeDomain.title}</h3>
+                <p>{activeDomain.desc}</p>
+                <div className={styles.domainSkills} aria-label="Related skills">
+                  {activeDomain.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+              </div>
+              <Link className={styles.careerPanelLink} href={`/courses#program-${activeDomain.courseId}`}>
+                View related courses <ArrowForwardIcon className={styles.iconSm} />
+              </Link>
+            </article>
             <Link
               href="/dashboard/explore"
               className={styles.domainsExploreButton}
@@ -552,8 +553,130 @@ export default function AcademyHome() {
           </div>
         </section>
 
+        {/* 3b. Interactive Path Finder */}
+        <section className={styles.pathFinderSection} aria-labelledby="pathfinder-heading" data-scroll-reveal>
+          <div className={`${styles.container} ${styles.pathFinderLayout}`}>
+            <div className={styles.pathFinderIntro}>
+              <span className={styles.pathFinderEyebrow}>Path finder · 60 seconds</span>
+              <h2 id="pathfinder-heading" className={styles.pathFinderTitle}>
+                Find your lane.<br /><span>Then build your proof.</span>
+              </h2>
+              <p className={styles.pathFinderDescription}>
+                Answer three quick questions and we&apos;ll point you to the Netcoder track that fits your interest, your learning style, and your pace.
+              </p>
+              <ol className={styles.pathFinderSteps}>
+                {["What pulls you in", "How you learn best", "Time you can give"].map((item, index) => (
+                  <li key={item} className={index === quizStep && !quizComplete ? styles.pathFinderStepActive : undefined}>
+                    <span>0{index + 1}</span>
+                    <strong>{item}</strong>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.pathFinderNote}>Three questions. No email. Instant result.</p>
+            </div>
+
+            <div className={styles.pathFinderCard}>
+              <div className={styles.pathFinderCardTop}>
+                <span>{quizComplete ? "Your best-fit track" : `Question 0${quizStep + 1} / 03`}</span>
+                <div className={styles.pathFinderDots} aria-hidden="true">
+                  {[0, 1, 2].map((index) => (
+                    <span key={index} className={index <= (quizComplete ? 2 : quizStep) ? styles.pathFinderDotActive : styles.pathFinderDot} />
+                  ))}
+                </div>
+              </div>
+
+              {quizComplete ? (
+                <div className={styles.pathFinderResult} role="status">
+                  <span className={styles.pathFinderBadge}>Recommended for you</span>
+                  <h3>{quizDomain.program}</h3>
+                  <p>{quizDomain.resultCopy}</p>
+                  <div className={styles.pathFinderAnswers}>
+                    <span>{quizDomain.label}</span>
+                    <span>{quizFormat}</span>
+                    <span>{quizTime}</span>
+                  </div>
+                  <ul>
+                    {quizDomain.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+                  </ul>
+                  <div className={styles.pathFinderActions}>
+                    <Link href={quizDomain.href} className={styles.pathFinderPrimary}>
+                      Explore this track <ArrowForwardIcon className={styles.iconSm} />
+                    </Link>
+                    <button
+                      type="button"
+                      className={styles.pathFinderSecondary}
+                      onClick={() => openCallbackModal("Talk to a counselor", quizDomain.program)}
+                    >
+                      Talk to a counselor
+                    </button>
+                  </div>
+                  <button type="button" className={styles.pathFinderRestart} onClick={restartQuiz}>
+                    Start over
+                  </button>
+                </div>
+              ) : (
+                <div className={styles.pathFinderQuestion} key={quizStep}>
+                  <h3>
+                    {quizStep === 0 && "Which problem would you love to solve?"}
+                    {quizStep === 1 && "How do you want to learn?"}
+                    {quizStep === 2 && "How much time can you commit each week?"}
+                  </h3>
+                  <p>
+                    {quizStep === 0 && "Pick the one that sounds most like you. There is no wrong answer."}
+                    {quizStep === 1 && "We run the same curriculum online and at our Dharamshala campus."}
+                    {quizStep === 2 && "Be honest. A steady pace beats a heroic first week."}
+                  </p>
+                  <div className={styles.pathFinderOptions}>
+                    {quizStep === 0 && QUIZ_DOMAINS.map((domain, index) => (
+                      <button
+                        key={domain.label}
+                        type="button"
+                        className={styles.pathFinderOption}
+                        onClick={() => { setQuizDomainIndex(index); setQuizStep(1); }}
+                      >
+                        {domain.label}
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ))}
+                    {quizStep === 1 && QUIZ_FORMATS.map((format) => (
+                      <button
+                        key={format}
+                        type="button"
+                        className={styles.pathFinderOption}
+                        onClick={() => { setQuizFormat(format); setQuizStep(2); }}
+                      >
+                        {format}
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ))}
+                    {quizStep === 2 && QUIZ_TIMES.map((time) => (
+                      <button
+                        key={time}
+                        type="button"
+                        className={styles.pathFinderOption}
+                        onClick={() => { setQuizTime(time); setQuizComplete(true); }}
+                      >
+                        {time}
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className={styles.pathFinderFootnote}>
+                    Your answers stay in this browser. Nothing is submitted until you ask for a callback.
+                  </p>
+                  {quizStep > 0 && (
+                    <button type="button" className={styles.pathFinderBack} onClick={() => setQuizStep(quizStep - 1)}>
+                      <span aria-hidden="true">←</span> Back
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* 4. Student Placements and Industry Demand */}
-        <section className={styles.partnersSection} aria-label="Student placements and industry demand">
+        <section className={styles.partnersSection} aria-label="Student placements and industry demand" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.partnersBlock} aria-labelledby="placements-heading">
               <header className={styles.partnersHeader}>
@@ -611,29 +734,40 @@ export default function AcademyHome() {
           </div>
         </section>
 
-        {/* 6. Explore Netcoder LMS Courses */}
-        <section id="home-courses" className={styles.sectionSubtle} aria-labelledby="featured-courses-heading">
-          <div className={styles.container}>
-            <div className={styles.sectionHeaderSpread}>
-              <div>
-                <h2 id="featured-courses-heading" className={styles.sectionTitle}>
-                  Explore Netcoder LMS Courses
-                </h2>
-                <p className={styles.sectionSubtitle}>
-                  Browse the full LMS course list, filter by category, search by skill, and move through the catalog with pagination.
-                </p>
-              </div>
-              <Link href="/courses" className={styles.btnSecondary}>
-                <span>Full Catalog &amp; Labs</span>
-                <ArrowForwardIcon className={styles.iconSm} />
-              </Link>
+        {/* 5. Student course discovery showcase */}
+        <section className={styles.showcaseSection} aria-labelledby="showcase-title">
+          <div className={`${styles.container} ${styles.showcaseLayout}`}>
+            <div className={styles.showcaseCopy} data-showcase-copy>
+              <p className={styles.referenceHeroEyebrow}>Your next chapter starts here</p>
+              <h2 id="showcase-title" className={styles.showcaseTitle}>Build.<br />Ship.<br />Get hired.</h2>
+              <form action="/courses" method="get" className={styles.showcaseSearch}>
+                <label className={styles.showcaseSrOnly} htmlFor="showcase-course-search">Find a course</label>
+                <input id="showcase-course-search" name="q" type="search" placeholder="Find Your Passion" />
+                <button type="submit">Go</button>
+              </form>
             </div>
-            <ExploreCoursesView embedded />
+
+            <div className={styles.showcaseVisual} data-showcase-visual>
+              <a href="/fullstack-web-development" className={`${styles.showcaseCard} ${styles.showcaseFeature}`}>
+                <Image src="/images/academy/alumni-ananya.jpg" alt="Netcoder learner building a full stack project" fill sizes="(max-width: 700px) 68vw, 32vw" />
+                <span className={styles.showcaseShade} />
+                <span className={styles.showcaseFeatureCopy}><strong>Full Stack Development</strong><small>120+ lessons</small></span>
+              </a>
+              <a href="/data-science-online" className={`${styles.showcaseCard} ${styles.showcaseNarrow} ${styles.showcaseWriting}`}>
+                <Image src="/images/academy/mentor-sandeep.jpg" alt="Mentor guiding a data science learner" fill sizes="(max-width: 700px) 15vw, 9vw" />
+                <span className={styles.showcaseShade} /><span className={styles.showcaseVertical}>Data Science</span>
+              </a>
+              <a href="/graphic-and-web-designing" className={`${styles.showcaseCard} ${styles.showcaseNarrow} ${styles.showcaseBusiness}`}>
+                <Image src="/images/academy/mentor-pallavi.jpg" alt="Design mentor reviewing a learner's portfolio" fill sizes="(max-width: 700px) 15vw, 9vw" />
+                <span className={styles.showcaseShade} /><span className={styles.showcaseVertical}>UI/UX Design</span>
+              </a>
+              <p className={styles.showcaseCaption}>Mentor-led classes, live projects, and lifetime access to <strong>recorded sessions.</strong></p>
+            </div>
           </div>
         </section>
 
         {/* 8. Horizontal Scrollable Alumni Success Stories (WSCubeTech Style Before -> After Transitions) */}
-        <section className={`${styles.sectionSubtle} ${styles.alumniSection}`} aria-labelledby="alumni-heading">
+        <section className={`${styles.sectionSubtle} ${styles.alumniSection}`} aria-labelledby="alumni-heading" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.sectionHeaderSpread}>
               <div>
@@ -665,7 +799,7 @@ export default function AcademyHome() {
               </div>
             </div>
 
-            <div ref={alumniTrackRef} className={styles.alumniScrollTrack}>
+            <div ref={alumniTrackRef} className={styles.alumniScrollTrack} data-scroll-stagger>
               {ALUMNI_STORIES.map((story, index) => (
                 <article key={story.name} className={styles.alumniCard}>
                   <div className={styles.alumniVisual}>
@@ -678,7 +812,7 @@ export default function AcademyHome() {
                     <span className={styles.alumniStoryIndex}>STORY 0{index + 1}</span>
                     <div className={styles.alumniJourney}>
                       <span>{story.before}</span>
-                      <strong><span aria-hidden="true">&rarr;</span> {story.after}</strong>
+                      <strong><span aria-hidden="true">&rarr;</span> {story.role}</strong>
                     </div>
                   </div>
                   <div className={styles.alumniBody}>
@@ -697,7 +831,7 @@ export default function AcademyHome() {
         </section>
 
         {/* 10. Student Views */}
-        <section className={styles.sectionSubtle} aria-labelledby="reviews-heading">
+        <section className={styles.sectionSubtle} aria-labelledby="reviews-heading" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <h2 id="reviews-heading" className={styles.sectionTitle}>
@@ -708,7 +842,7 @@ export default function AcademyHome() {
               </p>
             </div>
 
-            <div className={styles.reviewsGrid}>
+            <div className={styles.reviewsGrid} data-scroll-stagger>
               {REVIEWS.map((review) => (
                 <article key={review.name} className={styles.reviewCard}>
                   <div>
@@ -734,52 +868,56 @@ export default function AcademyHome() {
         </section>
 
         {/* 12. Dharamshala Campus Only */}
-        <section id="campus" className={styles.sectionSubtle} aria-labelledby="campus-heading">
+        <section id="campus" className={styles.sectionSubtle} aria-labelledby="campus-heading" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
-              <h2 id="campus-heading" className={styles.sectionTitle}>
-                Our Dharamshala Campus
-              </h2>
+              <span className={styles.partnersEyebrow}>Learn your way</span>
+              <h2 id="campus-heading" className={styles.sectionTitle}>Join us on campus or online</h2>
               <p className={styles.sectionSubtitle}>
-                Visit Netcoder Technology&apos;s flagship classroom and studio center in Dari, Dharamshala for face-to-face mentorship and 6-month training batches.
+                Choose the learning setup that works for you and explore the next step with our team.
               </p>
             </div>
 
-            <div className={styles.campusCard}>
+            <div className={styles.campusTabs} role="group" aria-label="Learning locations">
+              <button type="button" aria-pressed={campusMode === "campus"} className={campusMode === "campus" ? styles.campusTabActive : styles.campusTab} onClick={() => setCampusMode("campus")}>Dharamshala campus</button>
+              <button type="button" aria-pressed={campusMode === "online"} className={campusMode === "online" ? styles.campusTabActive : styles.campusTab} onClick={() => setCampusMode("online")}>Live online</button>
+            </div>
+
+            <div className={styles.campusCard} aria-live="polite">
               <div className={styles.campusInfo}>
-                <span className={styles.monoEyebrow}>Official Campus HQ</span>
-                <h3>Netcoder Dharamshala Center</h3>
-                <p>
-                  1st Floor, Above Gramin Bank, Near Govt. ITI, Dari, Dharamshala, Himachal Pradesh (176057)
-                </p>
+                <span className={styles.monoEyebrow}>{campusMode === "campus" ? "Official Campus HQ" : "Live online learning"}</span>
+                <h3>{campusMode === "campus" ? "Netcoder Dharamshala Center" : "Learn with Netcoder from anywhere"}</h3>
+                <p>{campusMode === "campus"
+                  ? "1st Floor, Above Gramin Bank, Near Govt. ITI, Dari, Dharamshala, Himachal Pradesh (176057)"
+                  : "Join instructor-led sessions online, work through practical assignments, and get feedback from your mentor."}</p>
                 <div className={styles.campusContactRow}>
                   <span className={styles.campusMetaItem}>
                     <MailIcon className={styles.iconPrimaryXs} />
                     <span>info@netcoder.in</span>
                   </span>
-                  <span className={styles.campusMetaItem}>
+                  {campusMode === "campus" && <span className={styles.campusMetaItem}>
                     <LocationPinIcon className={styles.iconPrimaryXs} />
                     <span>+91 98167 32055 · Mon–Sat, 10 AM–5 PM</span>
-                  </span>
+                  </span>}
                 </div>
                 <div className={styles.cardActions}>
                   <button
                     type="button"
                     className={styles.btnPrimary}
-                    onClick={() => openCallbackModal("Book Dharamshala Campus Visit")}
+                    onClick={() => openCallbackModal(campusMode === "campus" ? "Book Dharamshala Campus Visit" : "Ask about online classes")}
                   >
-                    Request Campus Visit
+                    {campusMode === "campus" ? "Request campus visit" : "Talk to a counselor"}
                   </button>
-                  <Link href="/learning" className={styles.btnSecondary}>
-                    Explore Learning Programs
+                  <Link href={campusMode === "campus" ? "/learning" : "/web-app-online"} className={styles.btnSecondary}>
+                    {campusMode === "campus" ? "Explore campus programs" : "Explore online programs"}
                   </Link>
                 </div>
               </div>
 
               <div className={styles.campusPhotoWrap}>
                 <Image
-                  src="/images/courses/learning-studio.png"
-                  alt="Netcoder Technology Dharamshala classroom and training studio"
+                  src={campusMode === "campus" ? "/images/courses/learning-studio.png" : "/images/auth/hero-headphones.webp"}
+                  alt={campusMode === "campus" ? "Learners working together in a classroom" : "A learner joining an online class"}
                   fill
                   sizes="(max-width: 960px) 100vw, 48vw"
                 />
@@ -789,7 +927,7 @@ export default function AcademyHome() {
         </section>
 
         {/* 15. Founder's Message */}
-        <section id="founder" className={styles.sectionLight} aria-labelledby="founder-heading">
+        <section id="founder" className={styles.sectionLight} aria-labelledby="founder-heading" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.founderCard}>
               <div className={styles.founderImageWrap}>
@@ -824,7 +962,7 @@ export default function AcademyHome() {
         </section>
 
         {/* 16. Meet the Mentors */}
-        <section className={styles.sectionSubtle} aria-labelledby="mentors-heading">
+        <section className={styles.sectionSubtle} aria-labelledby="mentors-heading" data-scroll-reveal>
           <div className={styles.container}>
             <div className={styles.mentorsIntro}>
               <div className={styles.mentorsIntroCopy}>
