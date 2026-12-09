@@ -82,7 +82,7 @@
 }
 .actions a { min-width: clamp(9rem, 14vw, 12.5rem); }
 .secondary { background: #e6e6e7; color: var(--ink); }
-.button:hover, .miniButton:hover { background: #d13d1e; }
+.button:hover, .miniButton:hover { background: #FF5532; }
 .formats, .join, .cta { background: #fff; border-radius: var(--panel-radius); }
 .formats {
   display: grid; grid-template-columns: 1fr 2fr 2fr;
@@ -90,7 +90,7 @@
   gap: var(--gap); padding: 6.4% 8.1%;
 }
 .formats h2 { grid-area: title; align-self: center; }
-.formatPhoto, .benefitPhoto, .audiencePhoto, .articlePhoto, .ctaPhoto { position: relative; overflow: hidden; background: #ff6806; }
+.formatPhoto, .benefitPhoto, .audiencePhoto, .articlePhoto, .ctaPhoto { position: relative; overflow: hidden; background: #FF5532; }
 .formatPhoto { grid-area: photo; border-radius: clamp(1.5rem, 2.8vw, 2.5rem); }
 .format {
   display: flex; align-items: flex-start; justify-content: center; flex-direction: row; gap: clamp(.6rem, 1.4vw, 1.25rem);
@@ -107,7 +107,7 @@
 .format p, .audience p { font-size: clamp(.77rem, .97vw, .9rem); margin-top: .28rem; }
 .format ul, .domains ul { padding: 0; margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; }
 .format ul { margin-block: .65rem 1.1rem; }
-.format li { font-size: clamp(.57rem, .67vw, .65rem); border-radius: 2rem; padding: .17rem .55rem; color: #a33a23; background: #ffeae5; }
+.format li { font-size: clamp(.57rem, .67vw, .65rem); border-radius: 2rem; padding: .17rem .55rem; color: #FF5532; background: #ffeae5; }
 .miniButton { font: 550 clamp(.75rem, .9vw, .85rem)/1.2 var(--body-font); min-height: 30px; padding: .4rem 1.05rem; }
 .section, .join, .process, .cta { margin-top: var(--section-gap); }
 .introCopy { max-width: 51ch; }
@@ -162,7 +162,7 @@
 .articles h3 { font-size: clamp(1.3rem, 1.75vw, 1.65rem); max-width: 18ch; margin-top: .55rem; }
 .readTime { display: block; margin-top: .9rem; }
 .articles details { padding: .6rem 0; border: 0; }
-.articles summary { width: fit-content; font-size: .87rem; font-weight: 500; color: #ac361b; }
+.articles summary { width: fit-content; font-size: .87rem; font-weight: 500; color: #FF5532; }
 .cta { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5%; padding: 3.2% 3.2% 3.2% 6.8%; }
 .cta p { margin-inline: 0; max-width: 24em; }
 .ctaPhoto { min-height: clamp(13rem, 19vw, 17.25rem); border-radius: 2.4rem; }

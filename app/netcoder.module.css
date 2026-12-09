@@ -30,8 +30,8 @@
   border-radius: .55rem;
   font-weight: 650;
 }
-.primary:hover { background: #9b351d; text-decoration: none; }
-.back { color: #80422e; font-weight: 600; }
+.primary:hover { background: #FF5532; text-decoration: none; }
+.back { color: #FF5532; font-weight: 600; }
 .illustration, .overview {
   border: 1px solid #f2d7ca;
   border-radius: 1rem;
@@ -89,10 +89,10 @@
 .learning progress::-webkit-progress-bar { background: #f1e8e1; }
 .learning progress::-webkit-progress-value { background: var(--orange); }
 .learning progress::-moz-progress-bar { background: var(--orange); }
-.learning a { display: inline-flex; align-items: center; min-height: 44px; color: #9c3921; }
+.learning a { display: inline-flex; align-items: center; min-height: 44px; color: #FF5532; }
 .service h3 { padding-left: .8rem; border-left: 3px solid var(--orange); }
 .service ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: auto 0 0; padding: 0; }
-.service li { padding: .27rem .65rem; border-radius: .35rem; background: #fff1e8; color: #803a23; font-size: .9rem; }
+.service li { padding: .27rem .65rem; border-radius: .35rem; background: #fff1e8; color: #FF5532; font-size: .9rem; }
 
 @media (max-width: 720px) {
   .hero, .services { grid-template-columns: 1fr; }

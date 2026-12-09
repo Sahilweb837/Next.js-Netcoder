@@ -353,7 +353,7 @@ export default function ProfileView() {
               <div className={s.metricCard}>
                 <div className={s.metricTop}>
                   <span>Selected Courses</span>
-                  <BookIcon style={{ color: "#ff7a45" }} />
+                  <BookIcon style={{ color: "#FF5532" }} />
                 </div>
                 <strong className={s.metricNumber}>{padTwo(selectedEntries.length)}</strong>
                 <span className={s.metricSub}>Active Programs</span>
@@ -373,7 +373,7 @@ export default function ProfileView() {
               <div className={s.metricCard}>
                 <div className={s.metricTop}>
                   <span>Pending Tasks</span>
-                  <CalendarIcon style={{ color: "#e85d3f" }} />
+                  <CalendarIcon style={{ color: "#FF5532" }} />
                 </div>
                 <strong className={s.metricNumber}>{padTwo(pendingTasks)}</strong>
                 <span className={s.metricSub}>Assignments To Submit</span>

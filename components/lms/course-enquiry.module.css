@@ -1,10 +1,10 @@
 .page { width: 100%; max-width: 1350px; margin-inline: auto; color: #211f1e; }
 .breadcrumb { display: flex; gap: 10px; align-items: center; margin: 0 0 18px; font-size: .8rem; color: #77716d; }
-.breadcrumb a { color: #e84b29; font-weight: 600; }
+.breadcrumb a { color: #FF5532; font-weight: 600; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: clamp(28px, 5vw, 72px); align-items: start; padding: clamp(28px, 5vw, 60px); border-radius: 24px; background: linear-gradient(125deg, #fff7f3 0%, #fff 62%); border: 1px solid #f4dfd8; }
 .heroCopy { align-self: start; min-width: 0; }
 .formCard { grid-column: 2; grid-row: 1; align-self: center; margin-top: 0; }
-.eyebrow, .formKicker, .cardNumber { color: #e94d2b; font-size: .75rem; font-weight: 800; letter-spacing: .11em; }
+.eyebrow, .formKicker, .cardNumber { color: #FF5532; font-size: .75rem; font-weight: 800; letter-spacing: .11em; }
 .hero h1 { max-width: 14ch; margin: 16px 0; font-size: clamp(2.2rem, 3.8vw, 3.8rem); line-height: 1.06; letter-spacing: -.05em; }
 .hero h1 em { color: #ff5532; font-style: normal; }
 .heroCopy > p { max-width: 55ch; font-size: 1.02rem; line-height: 1.7; color: #5e5854; }
@@ -22,11 +22,11 @@
 .form input { width: 100%; min-height: 44px; border: 1px solid #ded9d5; border-radius: 9px; background: #fff; padding: 10px 12px; color: #211f1e; font: inherit; font-weight: 400; }
 .form input:focus { outline: 2px solid #ff5532; outline-offset: 1px; }
 .submitButton { display: inline-flex; justify-content: center; align-items: center; width: 100%; min-height: 46px; padding: 11px 18px; border: 0; border-radius: 9px; background: #ff5532; color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
-.submitButton:hover { background: #e94a29; color: #fff; }
+.submitButton:hover { background: #FF5532; color: #fff; }
 .formCard .formNote { margin: 13px 0 0; font-size: .73rem; color: #8c847e; text-align: center; }
 .error { margin: 0; color: #ad2f19; font-size: .82rem; }
 .confirmation { text-align: center; padding-block: 28px; }
-.confirmIcon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff0eb; color: #e94d2b; font-size: 1.5rem; font-weight: 700; }
+.confirmIcon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff0eb; color: #FF5532; font-size: 1.5rem; font-weight: 700; }
 .highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .highlights > div { display: grid; gap: 3px; padding: 18px 22px; border: 1px solid #eee3dd; border-radius: 13px; background: #fff; }
 .highlights strong { font-size: 1.35rem; color: #22201e; }
@@ -53,9 +53,9 @@
 .curriculumModule { border: 1px solid #eadfd9; border-radius: 12px; background: #fff; overflow: hidden; }
 .curriculumModule summary { display: flex; align-items: center; gap: 16px; padding: 18px 20px; cursor: pointer; list-style: none; }
 .curriculumModule summary::-webkit-details-marker { display: none; }
-.curriculumModule summary::after { content: "+"; margin-left: 4px; color: #e94d2b; font-size: 1.25rem; }
+.curriculumModule summary::after { content: "+"; margin-left: 4px; color: #FF5532; font-size: 1.25rem; }
 .curriculumModule[open] summary::after { content: "−"; }
-.moduleIndex { flex: none; color: #ec5030; font-size: .9rem; font-weight: 800; }
+.moduleIndex { flex: none; color: #FF5532; font-size: .9rem; font-weight: 800; }
 .curriculumModule summary strong { flex: 1; min-width: 0; font-size: .92rem; }
 .lessonCount { color: #817770; font-size: .75rem; white-space: nowrap; }
 .curriculumModule ul { margin: 0; padding: 0 20px 15px 53px; list-style: none; }
@@ -67,9 +67,9 @@
 .detailPanel { background: #fffaf7; }
 .moduleList { display: grid; gap: 10px; margin-top: 22px; }
 .moduleList > div { display: flex; gap: 14px; align-items: baseline; padding-top: 10px; border-top: 1px solid #eee1da; font-size: .87rem; }
-.moduleList span { color: #ec5030; font-weight: 800; }
+.moduleList span { color: #FF5532; font-weight: 800; }
 .toolTags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-.toolTags span { padding: 9px 13px; border: 1px solid #f5cfc5; border-radius: 999px; background: #fff; color: #b54227; font-size: .81rem; font-weight: 650; }
-.textLink { display: inline-block; margin-top: 12px; color: #e94d2b; font-size: .9rem; font-weight: 700; }
+.toolTags span { padding: 9px 13px; border: 1px solid #f5cfc5; border-radius: 999px; background: #fff; color: #FF5532; font-size: .81rem; font-weight: 650; }
+.textLink { display: inline-block; margin-top: 12px; color: #FF5532; font-size: .9rem; font-weight: 700; }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .heroCopy { grid-column: auto; } .heroPhoto, .formCard { grid-column: auto; grid-row: auto; align-self: stretch; } .formCard { margin-top: 0; } .hero h1 { max-width: 16ch; } .overviewGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .learningApproach { grid-template-columns: 1fr; } .approachPhoto { min-height: 280px; } }
 @media (max-width: 650px) { .hero { padding: 22px; gap: 25px; } .hero h1 { font-size: 2.55rem; } .highlights, .overviewGrid, .detailGrid { grid-template-columns: 1fr 1fr; } .detailGrid { grid-template-columns: 1fr; } .heroFacts span { flex: 1 1 45%; } .curriculum { padding: 20px; } .curriculumModule summary { gap: 9px; padding: 15px 12px; } .curriculumModule ul { padding-left: 35px; } .lessonCount { display: none; } }

@@ -11,7 +11,7 @@
   align-items: center;
   gap: .7rem;
   margin: 0 0 1.1rem;
-  color: #9d361c;
+  color: #FF5532;
   font: 650 .75rem/1.4 var(--heading-font);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -29,7 +29,7 @@
   letter-spacing: -.06em;
 }
 
-.hero h1 span { display: block; color: #e54b28; }
+.hero h1 span { display: block; color: #FF5532; }
 .intro { max-width: 43ch; margin: 1.35rem 0 0; font-size: clamp(1.05rem, 1.5vw, 1.22rem); }
 
 .facts {
@@ -94,7 +94,7 @@
   gap: .65rem;
   min-height: 44px;
   margin-top: auto;
-  color: #a3391f;
+  color: #FF5532;
   font-weight: 600;
 }
 

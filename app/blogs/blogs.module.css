@@ -29,9 +29,9 @@
   font: 650 clamp(2.6rem, 6.8vw, 6rem)/1 var(--body-font);
   letter-spacing: -.065em;
 }
-.masthead h1 span { color: #cf3c1b; }
+.masthead h1 span { color: #FF5532; }
 .archive { display: inline-flex; gap: .55rem; align-items: center; font-weight: 550; }
-.archive span { color: #b83619; }
+.archive span { color: #FF5532; }
 .feature {
   display: grid;
   grid-template-columns: minmax(0, .93fr) minmax(0, 1fr);
@@ -77,14 +77,14 @@
   font: 650 clamp(1.75rem, 3.1vw, 3rem)/1.1 var(--body-font);
   letter-spacing: -.055em;
 }
-.register caption span { display: block; margin-bottom: .45rem; color: #994022; text-transform: uppercase; letter-spacing: .1em; }
+.register caption span { display: block; margin-bottom: .45rem; color: #FF5532; text-transform: uppercase; letter-spacing: .1em; }
 .register th { border-block: 1px solid #bcb1a1; color: #61584e; }
 .register th, .register td { padding: .6rem 0; }
 .register td { border-bottom: 1px solid #e2d9cc; font-size: clamp(.83rem, 1.2vw, 1rem); }
 .register :is(th, td):last-child { text-align: right; }
 .story { align-self: center; padding-block: .6rem; }
 .meta { display: flex; align-items: center; gap: .8rem; color: #635b56; }
-.meta span:first-child { border-radius: .3rem; padding: .25rem .5rem; background: #ffebe3; color: #963219; }
+.meta span:first-child { border-radius: .3rem; padding: .25rem .5rem; background: #ffebe3; color: #FF5532; }
 .story h2 {
   margin: 1rem 0;
   font: 650 clamp(2rem, 3.25vw, 3.25rem)/1.06 var(--body-font);
@@ -92,7 +92,7 @@
   text-wrap: balance;
 }
 .story p { color: #514a46; line-height: 1.65; margin: .85rem 0; }
-.story code { color: #88361f; font-size: .89em; }
+.story code { color: #FF5532; font-size: .89em; }
 .action {
   display: inline-flex;
   align-items: center;
@@ -105,8 +105,8 @@
   background: var(--accent);
   font-weight: 600;
 }
-.action:hover { background: #ff7455; text-decoration: none; }
-.blog a:focus-visible { outline-color: #933618; }
+.action:hover { background: #FF5532; text-decoration: none; }
+.blog a:focus-visible { outline-color: #FF5532; }
 
 @media (max-width: 760px) {
   .feature { grid-template-columns: 1fr; gap: 1.5rem; }

@@ -25,8 +25,8 @@
 :global(.site-frame):has(.studio) :global(.foot) { color: #716b65; }
 
 .studio {
-  --orange: #f15b37;
-  --orange-dark: #cb4325;
+  --orange: #FF5532;
+  --orange-dark: #FF5532;
   --text: #292521;
   --subtle: #716b65;
   --border: #eae5df;
@@ -99,7 +99,7 @@
 .topicButton { display: grid; grid-template-columns: 27px minmax(0, 1fr) 12px; align-items: center; gap: .55rem; min-height: 40px; padding: .42rem .5rem; border: 0; border-radius: 7px; background: transparent; text-align: left; font-size: .78rem !important; cursor: pointer; }
 .topicButton:hover { background: #faf7f4; }
 .topicNumber { color: #a79e96; font: 600 .66rem var(--mono); }
-.topicActive { background: #fff3ee; color: #bd4328 !important; font-weight: 650 !important; }
+.topicActive { background: #fff3ee; color: #FF5532 !important; font-weight: 650 !important; }
 .topicActive:hover { background: #fff0e9; }
 .topicActive .topicNumber { color: var(--orange-dark); }
 .topicArrow { color: var(--orange); font-size: 1.15rem; }
@@ -125,19 +125,19 @@
   font-size: .85rem;
 }
 .topicLevel { display: block; margin-top: .18rem; color: #71665e; font-size: .68rem; font-weight: 450; }
-.lessonArticle .chapterMeta { margin: .8rem 0 .25rem; color: #95391f; font-size: .84rem; font-weight: 600; }
+.lessonArticle .chapterMeta { margin: .8rem 0 .25rem; color: #FF5532; font-size: .84rem; font-weight: 600; }
 .lessonHeader .lessonTitle { scroll-margin-top: 1.5rem; }
 .exampleItem .exampleResult { margin: .55rem 0 .9rem; font-size: .86rem; line-height: 1.55; }
 .exampleResult b { color: var(--text); margin-right: .35rem; }
 .furtherReading { margin-block: 1rem; font-size: .85rem; }
-.furtherReading a { color: #96391f; text-decoration: underline; }
+.furtherReading a { color: #FF5532; text-decoration: underline; }
 .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: .18rem 0 1.55rem; color: #9b928a; font-size: .72rem; }
 .breadcrumb span:last-child { color: #504942; font-weight: 600; }
 .lessonArticle { max-width: 800px; }
 .lessonHeader { padding-bottom: 1.55rem; border-bottom: 1px solid var(--border); }
 .lessonMeta { display: flex; align-items: center; gap: .75rem; margin-bottom: .85rem; color: #92877e; font: 700 .62rem/1.3 var(--mono); letter-spacing: .08em; }
 .lessonMeta i { color: #d3c7bf; font-style: normal; }
-.languageTag { padding: .24rem .5rem; border-radius: 5px; background: #fff0e9; color: #ba452a; font: 700 .65rem/1.3 var(--mono); letter-spacing: 0; }
+.languageTag { padding: .24rem .5rem; border-radius: 5px; background: #fff0e9; color: #FF5532; font: 700 .65rem/1.3 var(--mono); letter-spacing: 0; }
 .lessonHeader .lessonTitle { color: #292521; font: 650 clamp(1.9rem, 4vw, 2.7rem)/1.12 var(--body-font), "Segoe UI", sans-serif; letter-spacing: -.055em; }
 .lessonHeader > p { margin: .65rem 0 0; font-size: 1rem; line-height: 1.65; }
 .guideSection { padding: 1.55rem 0 1.6rem; }
@@ -191,7 +191,7 @@
 .correctFeedback { color: #287346 !important; }
 .wrongFeedback { color: #a23d32 !important; }
 .checkButton { min-height: 34px; padding: 0 .8rem; border: 0; border-radius: 6px; background: var(--orange); color: white !important; font-size: .72rem !important; font-weight: 650 !important; cursor: pointer; }
-.checkButton:hover:not(:disabled) { background: #dc4c2b; }
+.checkButton:hover:not(:disabled) { background: #FF5532; }
 .checkButton:disabled { background: #e7ded7; color: #a59a91 !important; cursor: not-allowed; }
 
 .lessonActions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0 .2rem; }
@@ -201,7 +201,7 @@
 .stepActions { display: flex; gap: .5rem; }
 .stepActions a, .languageButton, .topicButton { text-decoration: none; }
 .stepActions .nextButton { border-color: var(--orange); background: var(--orange); color: white !important; }
-.stepActions .nextButton:hover:not(:disabled) { border-color: #dc4c2b; background: #dc4c2b; color: white !important; }
+.stepActions .nextButton:hover:not(:disabled) { border-color: #FF5532; background: #FF5532; color: white !important; }
 .studioFooter { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0 0; border-top: 1px solid var(--border); color: #928980; font-size: .7rem; }
 .studioFooter b { color: var(--orange); }
 

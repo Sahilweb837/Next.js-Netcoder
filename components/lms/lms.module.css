@@ -28,7 +28,7 @@
   --lms-muted: #76726f;
   --lms-soft-muted: #989491;
   --lms-accent: #ff5532;
-  --lms-accent-hover: #ea4826;
+  --lms-accent-hover: #FF5532;
   --lms-accent-soft: #fdece8;
   --lms-accent-tint: #fff4f1;
   min-height: 100svh;
@@ -656,6 +656,22 @@
   width: 100%;
   max-width: 1400px;
   margin-inline: auto;
+}
+
+.embeddedCatalog {
+  --lms-bg: #f5f5f5;
+  --lms-sheet: #ffffff;
+  --lms-panel: #fafafa;
+  --lms-subtle: #efefef;
+  --lms-border: #e7e5e3;
+  --lms-ink: #1c1b1a;
+  --lms-muted: #76726f;
+  --lms-soft-muted: #989491;
+  --lms-accent: #ff5532;
+  --lms-accent-hover: #ff5532;
+  --lms-accent-soft: #fdece8;
+  --lms-accent-tint: #fff4f1;
+  color: var(--lms-ink);
 }
 
 /* Dashboard Home */

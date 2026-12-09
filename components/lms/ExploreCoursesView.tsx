@@ -24,7 +24,7 @@ const PAGE_SIZE = 6;
 
 type SortMode = "recommended" | "classes" | "duration-asc" | "free-first" | "title";
 
-export default function ExploreCoursesView() {
+export default function ExploreCoursesView({ embedded = false }: { embedded?: boolean }) {
   const session = useLmsSession();
 
   const [query, setQuery] = useState("");
@@ -71,15 +71,17 @@ export default function ExploreCoursesView() {
   }
 
   return (
-    <div className={s.pageWidth}>
-      <div className={s.breadcrumbBar}>Dashboard / Explore Courses</div>
+    <div className={`${s.pageWidth} ${embedded ? s.embeddedCatalog : ""}`}>
+      {!embedded && <div className={s.breadcrumbBar}>Dashboard / Explore Courses</div>}
 
-      <div className={s.pageHeader}>
-        <div>
-          <h1 className={s.pageTitle}>Explore Courses</h1>
-          <p className={s.pageSubtitle}>Select programs to add them to your LMS workspace.</p>
+      {!embedded && (
+        <div className={s.pageHeader}>
+          <div>
+            <h1 className={s.pageTitle}>Explore Courses</h1>
+            <p className={s.pageSubtitle}>Select programs to add them to your LMS workspace.</p>
+          </div>
         </div>
-      </div>
+      )}
 
       <label className={s.searchBar} aria-label="Search courses">
         <SearchIcon />

@@ -1,0 +1,3 @@
+import ImportedContentPage from '@/components/imported-content/ImportedContentPage';
+export const metadata = { title: "About Netcoder Technology | IT Training Institute & IT Services Provider in Dharamshala Kangra H.P.", description: "Learn about Netcoder Technology, a career-focused EdTech and IT training institute in Dharamshala offering professional programs, online mentorship, and digital services across India." };
+export default function Page() { return <ImportedContentPage slug="about" title="About Netcoder Technology | IT Training Institute & IT Services Provider in Dharamshala Kangra H.P." />; }

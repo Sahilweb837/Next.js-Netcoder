@@ -2,258 +2,207 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   ArrowForwardIcon,
   CampaignIcon,
-  CastEducationIcon,
   CheckCircleIcon,
-  CheckIcon,
   CodeBlocksIcon,
-  DownloadIcon,
   GroupsIcon,
   LocationPinIcon,
   MailIcon,
-  PlayArrowIcon,
   PsychologyIcon,
   QueryStatsIcon,
-  QuizIcon,
-  SchoolIcon,
   ShieldLockIcon,
   TerminalIcon,
   WorkspacePremiumIcon,
 } from "./AcademyIcons";
-import { PARTNER_BRANDS } from "./CompanyLogos";
+import { INDUSTRY_LOGOS, PLACEMENT_LOGOS } from "./CompanyLogos";
+import ExploreCoursesView from "@/components/lms/ExploreCoursesView";
 import styles from "@/app/home.module.css";
 
-export interface AcademyCoursePreview {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  level: string;
-  durationLabel: string;
-  totalClasses: number;
-  moduleCount: number;
-  priceLabel: string;
-  priceType: "Free" | "Paid";
-  banner: string;
-}
-
-type ProgramKey = "fullstack" | "data" | "marketing" | "ai" | "cyber";
-
-const COURSE_CATEGORIES = [
-  "All",
-  "Web Development",
-  "Design",
-  "Programming",
-  "Digital Marketing",
-  "Multimedia",
+const CAMPUS_PROGRAM_GROUPS = [
+  {
+    label: "Design & Multimedia Courses",
+    courses: ["Graphic Designing", "Web Designing", "UI & UX Design", "2D/3D Animation", "Motion Graphics", "Graphics & Web Designing", "Digital Content Creator", "Auto CAD"],
+  },
+  {
+    label: "CMS & Web Technologies Courses",
+    courses: ["Web Development", "Full Stack Development", "MERN Stack", "MEAN Stack", "PHP Training", "WordPress"],
+  },
+  {
+    label: "Digital Marketing Courses",
+    courses: ["Digital Marketing", "Social Media Marketing", "SEO Course"],
+  },
+  {
+    label: "Professional Training Courses",
+    courses: ["Data Science & Business Analytics", "Data Science & Machine Learning", "Data Analytics", "Complete Cyber Security Course", "Ethical Hacking", "Software Engineering With Python"],
+  },
+  {
+    label: "Additional Courses",
+    courses: ["System Design & Operating Systems", "Algorithm & Data Structures In Python", "DevOps Course"],
+  },
 ];
 
-const PROGRAMS: Record<
-  ProgramKey,
-  {
-    tabLabel: string;
-    lmsCourseId: string;
-    title: string;
-    desc: string;
-    projects: string;
-    duration: string;
-    salary: string;
-    stack: Array<[string, string]>;
-  }
-> = {
-  fullstack: {
-    tabLabel: "Full Stack with AI",
-    lmsCourseId: "web-development",
-    title: "Full Stack Development with AI Engineering",
-    desc: "Master React, Next.js, Node.js, PostgreSQL, and LLM application engineering. Ship 18+ production projects with weekly code reviews from senior engineers and complete interview preparation.",
-    projects: "18+ Projects",
-    duration: "24 Weeks",
-    salary: "₹ 9.4 LPA",
-    stack: [
-      ["01 / Frontend", "React & Next.js"],
-      ["02 / Backend", "Node, Express & SQL"],
-      ["03 / AI Layer", "RAG & Agent Flows"],
-      ["04 / Cloud", "Docker & CI/CD"],
-    ],
-  },
-  data: {
-    tabLabel: "Data Science & Analytics",
-    lmsCourseId: "data-science",
-    title: "Data Science & Business Analytics Mentorship",
-    desc: "Build end-to-end analytics pipelines with Python, SQL, Power BI, and machine learning. Work on 15+ real industry datasets with live mentor feedback.",
-    projects: "15+ Projects",
-    duration: "22 Weeks",
-    salary: "₹ 8.8 LPA",
-    stack: [
-      ["01 / Data Core", "Python & Pandas"],
-      ["02 / Warehousing", "PostgreSQL & Modeling"],
-      ["03 / BI & Charts", "Power BI & Dashboards"],
-      ["04 / Predictive", "Scikit-Learn & ML"],
-    ],
-  },
-  marketing: {
-    tabLabel: "Digital Marketing",
-    lmsCourseId: "digital-marketing",
-    title: "AI-Powered Digital Marketing Course",
-    desc: "Learn live from top growth mentors, work on 21+ real campaigns across SEO, Meta Ads, and Google Ads, and build a job-ready performance portfolio.",
-    projects: "21+ Projects",
-    duration: "20 Weeks",
-    salary: "₹ 8.9 LPA",
-    stack: [
-      ["01 / Discovery", "Technical & Local SEO"],
-      ["02 / Paid Media", "Meta & Google Ads"],
-      ["03 / Content AI", "Copywriting & Funnels"],
-      ["04 / Analytics", "GA4 & ROAS Tracking"],
-    ],
-  },
-  ai: {
-    tabLabel: "AI Programs",
-    lmsCourseId: "python-programming",
-    title: "Applied AI & Agentic Systems Program",
-    desc: "Design production RAG pipelines, multi-agent workflows, and Python backends with hands-on mentorship from practicing AI engineers.",
-    projects: "14+ Projects",
-    duration: "16 Weeks",
-    salary: "₹ 11.2 LPA",
-    stack: [
-      ["01 / Python Core", "Async & FastAPI"],
-      ["02 / Embeddings", "Vector Search & RAG"],
-      ["03 / Evaluation", "LLM Guardrails & Evals"],
-      ["04 / Deployment", "Inference & Observability"],
-    ],
-  },
-  cyber: {
-    tabLabel: "Cyber Security",
-    lmsCourseId: "cyber-security",
-    title: "Ethical Hacking & Cyber Security Mentorship",
-    desc: "Master network defense, VAPT, cloud security, and SOC operations through live lab simulations and practical red-team exercises.",
-    projects: "16+ Labs",
-    duration: "20 Weeks",
-    salary: "₹ 8.5 LPA",
-    stack: [
-      ["01 / Networks", "Linux, TCP/IP & Firewalls"],
-      ["02 / Offensive", "OWASP & Web Pentesting"],
-      ["03 / Blue Team", "SIEM & SOC Triage"],
-      ["04 / Cloud Sec", "IAM & Container Hardening"],
-    ],
-  },
-};
+const ONLINE_PROGRAMS = ["Full Stack & Apps", "Digital Marketing", "Data Science", "Data Analytics", "Ethical Hacking"];
 
-const FIT_DATA: Record<
-  ProgramKey,
-  {
-    tabLabel: string;
-    title: string;
-    desc: string;
-    openings: string;
-    growth: string;
-    roles: Array<[string, string]>;
+type ProgramGroup = { label: string; courses: string[] };
+
+function ProgramPicker({
+  value,
+  groups,
+  onChange,
+}: {
+  value: string;
+  groups: ProgramGroup[];
+  onChange: (course: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !pickerRef.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open) optionsRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+  }, [open]);
+
+  function moveOptionFocus(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    const options = Array.from(optionsRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+    if (!options.length) return;
+    event.preventDefault();
+    const currentIndex = options.indexOf(document.activeElement as HTMLButtonElement);
+    const nextIndex = event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? options.length - 1
+        : (currentIndex + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
+    options[nextIndex].focus();
   }
-> = {
-  marketing: {
-    tabLabel: "Digital Marketing",
-    title: "Digital Marketing",
-    desc: "Craft and execute performance campaigns, SEO systems, and full-funnel growth strategies to scale modern brands.",
-    openings: "1,30,000",
-    growth: "16%",
-    roles: [
-      ["Digital Marketing Manager", "₹15L - ₹40L"],
-      ["Social Media Manager", "₹8L - ₹20L"],
-      ["Content Marketer", "₹4L - ₹8L"],
-      ["Growth Manager", "₹12L - ₹40L"],
-    ],
-  },
-  data: {
-    tabLabel: "Data Science & Analytics",
-    title: "Data Science & Analytics",
-    desc: "Turn raw business data into predictive models, executive dashboards, and measurable revenue decisions.",
-    openings: "1,65,000",
-    growth: "24%",
-    roles: [
-      ["Data Analyst", "₹6L - ₹14L"],
-      ["Business Intelligence Lead", "₹12L - ₹26L"],
-      ["Data Scientist", "₹14L - ₹35L"],
-      ["Analytics Engineer", "₹10L - ₹24L"],
-    ],
-  },
-  ai: {
-    tabLabel: "AI Engineering",
-    title: "AI Engineering",
-    desc: "Build LLM-powered applications, retrieval pipelines, and intelligent automation systems for modern product teams.",
-    openings: "95,000",
-    growth: "32%",
-    roles: [
-      ["AI Application Engineer", "₹12L - ₹32L"],
-      ["ML Engineer", "₹14L - ₹38L"],
-      ["Prompt & Eval Specialist", "₹8L - ₹18L"],
-      ["GenAI Architect", "₹22L - ₹48L"],
-    ],
-  },
-  fullstack: {
-    tabLabel: "Full Stack Dev",
-    title: "Full Stack Development",
-    desc: "Architect scalable web applications across frontend interfaces, APIs, databases, and cloud deployments.",
-    openings: "2,10,000",
-    growth: "21%",
-    roles: [
-      ["Full Stack Developer", "₹8L - ₹22L"],
-      ["Frontend Engineer", "₹7L - ₹20L"],
-      ["Backend Engineer", "₹10L - ₹28L"],
-      ["Software Architect", "₹24L - ₹45L"],
-    ],
-  },
-  cyber: {
-    tabLabel: "Cyber Security",
-    title: "Cyber Security",
-    desc: "Protect enterprise networks, cloud infrastructure, and web applications through proactive testing and defense.",
-    openings: "85,000",
-    growth: "28%",
-    roles: [
-      ["SOC Analyst", "₹6L - ₹15L"],
-      ["Ethical Hacker / VAPT", "₹8L - ₹22L"],
-      ["Security Engineer", "₹12L - ₹30L"],
-      ["Cloud Security Lead", "₹18L - ₹40L"],
-    ],
-  },
-};
+
+  return (
+    <div className={`${styles.formField} ${styles.programPicker}`} ref={pickerRef}>
+      <label id="hero-course-label">Select Program</label>
+      <button
+        type="button"
+        ref={triggerRef}
+        className={styles.programPickerTrigger}
+        aria-labelledby="hero-course-label hero-course-current"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls="hero-course-options"
+        onClick={() => setOpen((isOpen) => !isOpen)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" && !open) {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
+      >
+        <span id="hero-course-current">{value}</span>
+        <span className={styles.programPickerChevron} aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          id="hero-course-options"
+          ref={optionsRef}
+          className={styles.programPickerMenu}
+          role="listbox"
+          aria-labelledby="hero-course-label"
+          onKeyDown={moveOptionFocus}
+        >
+          {groups.map((group) => (
+            <div key={group.label} role="group" aria-label={group.label} className={styles.programPickerGroup}>
+              <p>{group.label}</p>
+              {group.courses.map((course) => (
+                <button
+                  key={course}
+                  type="button"
+                  role="option"
+                  aria-selected={value === course}
+                  className={styles.programPickerOption}
+                  onClick={() => {
+                    onChange(course);
+                    setOpen(false);
+                    triggerRef.current?.focus();
+                  }}
+                >
+                  {course}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const CAREER_DOMAINS: Array<{
   title: string;
   desc: string;
-  programKey: ProgramKey;
+  skills: string[];
+  courseId: string;
   Icon: typeof CampaignIcon;
 }> = [
   {
-    title: "Digital Marketing",
-    desc: "SEO, Meta & Google Ads, analytics & growth.",
-    programKey: "marketing",
-    Icon: CampaignIcon,
-  },
-  {
-    title: "Data Science & Analytics",
-    desc: "Python, SQL, Power BI, and predictive ML.",
-    programKey: "data",
-    Icon: QueryStatsIcon,
-  },
-  {
-    title: "AI & Automation",
-    desc: "LLM engineering, agents, and applied GenAI.",
-    programKey: "ai",
-    Icon: PsychologyIcon,
-  },
-  {
-    title: "Full Stack Engineering",
-    desc: "MERN, Next.js, system design, and cloud.",
-    programKey: "fullstack",
+    title: "Full Stack Development",
+    desc: "Build complete web applications, from responsive interfaces to APIs and databases. Learn to ship projects that work in the real world.",
+    skills: ["React & Next.js", "Backend APIs", "Databases"],
+    courseId: "web-development",
     Icon: CodeBlocksIcon,
   },
   {
+    title: "Data Science & Analytics",
+    desc: "Turn raw data into useful insights with Python, SQL, and dashboards. Practice analysis and prediction on real datasets.",
+    skills: ["Python & SQL", "Power BI", "Machine Learning"],
+    courseId: "data-science",
+    Icon: QueryStatsIcon,
+  },
+  {
     title: "Cyber Security",
-    desc: "Ethical hacking, VAPT, and SOC defense.",
-    programKey: "cyber",
+    desc: "Understand how systems are attacked and defended. Work through hands-on labs covering network security, testing, and incident response.",
+    skills: ["Ethical Hacking", "VAPT", "SOC Basics"],
+    courseId: "cyber-security",
     Icon: ShieldLockIcon,
+  },
+  {
+    title: "Digital Marketing",
+    desc: "Plan and run campaigns that help businesses reach the right people. Learn search, paid ads, and performance measurement.",
+    skills: ["SEO", "Google & Meta Ads", "Analytics"],
+    courseId: "digital-marketing",
+    Icon: CampaignIcon,
+  },
+  {
+    title: "AI & Automation",
+    desc: "Create practical AI tools with Python, language models, and automated workflows. Build projects that solve specific business problems.",
+    skills: ["Python", "LLM Apps", "Automation"],
+    courseId: "python-programming",
+    Icon: PsychologyIcon,
   },
 ];
 
@@ -289,60 +238,6 @@ const REVIEWS = [
     name: "Ritu Meena",
     role: "Product Designer",
     image: "/images/academy/alumni-ananya.jpg",
-  },
-];
-
-const RECOMMENDED_CERTS = [
-  {
-    badge: "AI-Powered",
-    rating: "4.9 ★ (12,480)",
-    title: "AI-Powered Digital Marketing Course",
-    courseId: "digital-marketing",
-    bullets: [
-      "100% Placement Assistance",
-      "AI-Powered Curriculum & Ad Automation",
-      "21+ Real-World Case Studies",
-    ],
-  },
-  {
-    badge: "AI-Powered",
-    rating: "4.9 ★ (8,920)",
-    title: "Full Stack MERN & GenAI Engineering",
-    courseId: "web-development",
-    bullets: [
-      "100% Placement Assistance",
-      "Next.js, Node, PostgreSQL & LLM APIs",
-      "18+ Deployed Production Projects",
-    ],
-  },
-  {
-    badge: "AI-Powered",
-    rating: "4.9 ★ (6,340)",
-    title: "Data Analytics & Business Intelligence",
-    courseId: "data-science",
-    bullets: [
-      "100% Placement Assistance",
-      "SQL, Python, Power BI & Excel Modeling",
-      "15+ Industry Datasets & Dashboards",
-    ],
-  },
-];
-
-const MASTERCLASSES = [
-  {
-    time: "Sat · 7:00 PM",
-    title: "Build & Deploy an AI Agent",
-    mentor: "With Nitin Kapoor · Founder & Lead Architect",
-  },
-  {
-    time: "Sun · 11:00 AM",
-    title: "SQL & Power BI Portfolio Lab",
-    mentor: "With Pallavi Chandra · Senior Data Mentor",
-  },
-  {
-    time: "Wed · 8:00 PM",
-    title: "Performance Marketing ROAS",
-    mentor: "With Sandeep Bhati · Growth Lead",
   },
 ];
 
@@ -382,41 +277,43 @@ const MENTORS = [
     avatar: "/images/academy/founder-nitin.jpg",
     name: "Nitin Kapoor",
     role: "Founder & Principal Architect",
+    specialty: "Full Stack & AI Architecture",
+    experience: "11+ yrs",
     exp: "Full Stack & AI Architecture · 11+ yrs",
   },
   {
     avatar: "/images/academy/mentor-pallavi.jpg",
     name: "Pallavi Chandra",
     role: "Lead Data Mentor",
+    specialty: "Data Science & ML",
+    experience: "9+ yrs",
     exp: "Data Science & ML Lead · 9+ yrs",
   },
   {
     avatar: "/images/academy/mentor-sandeep.jpg",
     name: "Sandeep Bhati",
     role: "Growth Strategy Lead",
+    specialty: "Performance Marketing",
+    experience: "8+ yrs",
     exp: "Performance Marketing · 8+ yrs",
   },
   {
     avatar: "/images/academy/mentor-ayushi.jpg",
     name: "Ayushi Jain",
     role: "Security Lead",
+    specialty: "Cyber Security & SOC",
+    experience: "8+ yrs",
     exp: "Cyber Security & SOC · 8+ yrs",
   },
 ];
 
-export default function AcademyHome({ courses }: { courses: AcademyCoursePreview[] }) {
-  const [activeProgram, setActiveProgram] = useState<ProgramKey>("fullstack");
-  const [activeFit, setActiveFit] = useState<ProgramKey>("marketing");
+export default function AcademyHome() {
 
-  const [courseCategory, setCourseCategory] = useState("All");
-  const [courseLevel, setCourseLevel] = useState("");
-  const [courseSearch, setCourseSearch] = useState("");
-  const [showAllCourses, setShowAllCourses] = useState(false);
 
   const [demoName, setDemoName] = useState("");
   const [demoPhone, setDemoPhone] = useState("");
-  const [demoMode, setDemoMode] = useState("Online Live Cohort");
-  const [demoCourse, setDemoCourse] = useState("Full Stack Web Development & AI");
+  const [demoMode, setDemoMode] = useState("Offline / Classroom");
+  const [demoCourse, setDemoCourse] = useState(CAMPUS_PROGRAM_GROUPS[0].courses[0]);
   const [demoSubmitted, setDemoSubmitted] = useState(false);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -446,20 +343,14 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
 
   function handleDemoSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!demoName.trim() || !demoPhone.trim()) return;
+    if (!demoName.trim() || !/^\d{10}$/.test(demoPhone)) return;
     setDemoSubmitted(true);
   }
 
   function handleModalSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!modalName.trim() || !modalPhone.trim()) return;
+    if (!modalName.trim() || !/^\d{10}$/.test(modalPhone)) return;
     setModalSubmitted(true);
-  }
-
-  function selectDomain(key: ProgramKey) {
-    setActiveProgram(key);
-    const el = document.getElementById("programs");
-    el?.scrollIntoView({ behavior: "smooth" });
   }
 
   function scrollAlumni(direction: -1 | 1) {
@@ -468,56 +359,24 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
     el.scrollBy({ left: direction * 340, behavior: "smooth" });
   }
 
-  const normalizedQuery = courseSearch.trim().toLowerCase();
-  const filteredCourses = courses.filter((course) => {
-    if (courseCategory !== "All" && course.category !== courseCategory) return false;
-    if (courseLevel && course.level !== courseLevel) return false;
-    if (!normalizedQuery) return true;
-    return [course.title, course.subtitle, course.category, course.level].some((v) =>
-      v.toLowerCase().includes(normalizedQuery),
-    );
-  });
-  const visibleCourses = showAllCourses ? filteredCourses : filteredCourses.slice(0, 6);
-
-  const program = PROGRAMS[activeProgram];
-  const fit = FIT_DATA[activeFit];
-
   return (
     <div className={styles.page}>
-      {/* 1. Top Announcement Bar (Simple Light Orange & White) */}
-      <div className={styles.announcementBar} role="region" aria-label="New cohort notice">
-        <div className={styles.announcementInner}>
-          <span className={styles.announcementBadge}>New Cohort</span>
-          <p className={styles.announcementText}>
-            Step into High-Growth AI &amp; Full Stack Roles &mdash; Join Our 24-Week Live Mentorship Program | Limited Seats
-          </p>
-          <a href="#programs" className={styles.announcementLink}>
-            <span>Explore Batch</span>
-            <ArrowForwardIcon className={styles.iconSm} />
-          </a>
-        </div>
-      </div>
-
       <main id="main">
-        {/* 2. WSCubeTech-Style Hero Section + Side Counselling Form */}
-        <section className={styles.heroSection} aria-labelledby="hero-title">
+        <section className={styles.academyHero} aria-labelledby="hero-title">
           <div className={styles.container}>
             <div className={styles.heroGrid}>
               <div className={styles.heroLeft}>
-                <div className={styles.ratingPill}>
-                  <span className={styles.liveDot} aria-hidden="true" />
-                  <span>RATED 4.9 ★ · DHARAMSHALA &amp; ONLINE CAREER ACADEMY</span>
-                </div>
-
+                <p className={styles.heroLocation}><span>4.9 ★</span> Dharamshala &amp; Online</p>
                 <h1 id="hero-title" className={styles.heroHeading}>
-                  Turn Your Potential Into a <span className={styles.accentText}>Career-Ready</span> Tech Builder.
+                  Build projects.<br />Build your <em>career.</em>
                 </h1>
-
                 <p className={styles.heroSubtitle}>
-                  Learn from practicing industry mentors at Netcoder Technology through hands-on classes, live client
-                  projects, internships, portfolio building, and dedicated placement preparation.
+                  Work on live client projects with industry mentors. Build a portfolio and prepare for interviews, online or at our Dharamshala campus.
                 </p>
-
+                <div className={styles.heroActions}>
+                  <a href="#domains-heading" className={styles.btnPrimary}>Explore programs <ArrowForwardIcon className={styles.iconSm} /></a>
+                  <a href="#campus" className={styles.heroCampusLink}>Visit our campus &rarr;</a>
+                </div>
                 <div className={styles.heroStatsGrid}>
                   <div className={styles.heroStatTile}>
                     <GroupsIcon className={styles.statIcon} />
@@ -542,58 +401,16 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                   </div>
                 </div>
 
-                <div className={styles.domainChipsRow} aria-label="Quick track selection">
-                  {(
-                    [
-                      ["Full Stack & AI", "fullstack"],
-                      ["Data Science", "data"],
-                      ["Digital Marketing", "marketing"],
-                      ["AI Engineering", "ai"],
-                      ["Cyber Security", "cyber"],
-                    ] as Array<[string, ProgramKey]>
-                  ).map(([label, key]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      className={`${styles.domainChip} ${activeProgram === key ? styles.domainChipActive : ""}`}
-                      onClick={() => selectDomain(key)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                <div className={styles.heroActions}>
-                  <a href="#programs" className={styles.btnPrimary}>
-                    <span>Explore Programs</span>
-                    <ArrowForwardIcon className={styles.iconSm} />
-                  </a>
-                  <a href="#campus" className={styles.btnSecondary}>
-                    <SchoolIcon className={styles.iconPrimary} />
-                    <span>Dharamshala Campus</span>
-                  </a>
-                  <Link href="/courses" className={styles.textLinkInline}>
-                    All Courses &amp; Free Labs &rarr;
-                  </Link>
-                </div>
               </div>
 
               <aside className={styles.heroRight} aria-labelledby="demo-form-title">
                 <div className={styles.demoCard}>
-                  <div className={styles.demoCardTop}>
-                    <span className={styles.pillOrange}>FREE DEMO CLASS</span>
-                    <span className={styles.seatsBadge}>
-                      <span className={styles.greenDot} aria-hidden="true" />
-                      Seats Open
-                    </span>
-                  </div>
-
                   <div>
                     <h2 id="demo-form-title" className={styles.demoTitle}>
-                      Book Free Career Counselling
+                      Book a free demo class
                     </h2>
                     <p className={styles.demoSubtitle}>
-                      Get syllabus details, scholarship options, and a free live demo session with our Netcoder mentors.
+                      Choose a program and tell us how to reach you.
                     </p>
                   </div>
 
@@ -630,7 +447,7 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                           required
                           placeholder="Enter your name"
                           value={demoName}
-                          onChange={(e) => setDemoName(e.target.value)}
+                          onChange={(e) => setDemoName(e.target.value.replace(/[^\p{L}\p{M} ]/gu, ""))}
                         />
                       </div>
 
@@ -640,10 +457,14 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                           <input
                             id="hero-phone"
                             type="tel"
+                            inputMode="numeric"
+                            maxLength={10}
+                            pattern="[0-9]{10}"
+                            title="Enter a 10-digit phone number"
                             required
-                            placeholder="98765 43210"
+                            placeholder="9876543210"
                             value={demoPhone}
-                            onChange={(e) => setDemoPhone(e.target.value)}
+                            onChange={(e) => setDemoPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                           />
                         </div>
                         <div className={styles.formField}>
@@ -651,36 +472,31 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                           <select
                             id="hero-mode"
                             value={demoMode}
-                            onChange={(e) => setDemoMode(e.target.value)}
+                            onChange={(e) => {
+                              const mode = e.target.value;
+                              setDemoMode(mode);
+                              setDemoCourse(mode === "Offline / Classroom" ? CAMPUS_PROGRAM_GROUPS[0].courses[0] : ONLINE_PROGRAMS[0]);
+                            }}
                           >
-                            <option>Online Live Cohort</option>
-                            <option>On-Campus (Dharamshala)</option>
-                            <option>Industrial Training (6 Weeks / 6 Months)</option>
+                            <option>Offline / Classroom</option>
+                            <option>Online (Live)</option>
+                            <option>Hybrid</option>
                           </select>
                         </div>
                       </div>
 
-                      <div className={styles.formField}>
-                        <label htmlFor="hero-course">Select Program</label>
-                        <select
-                          id="hero-course"
-                          value={demoCourse}
-                          onChange={(e) => setDemoCourse(e.target.value)}
-                        >
-                          <option>Full Stack Web Development &amp; AI</option>
-                          <option>Data Science &amp; Business Analytics</option>
-                          <option>AI-Powered Digital Marketing</option>
-                          <option>Cyber Security &amp; Ethical Hacking</option>
-                          <option>Graphic, Web &amp; UI/UX Design</option>
-                        </select>
-                      </div>
+                      <ProgramPicker
+                        value={demoCourse}
+                        groups={demoMode === "Offline / Classroom"
+                          ? CAMPUS_PROGRAM_GROUPS
+                          : [{ label: "Online Professional Courses", courses: ONLINE_PROGRAMS }]}
+                        onChange={setDemoCourse}
+                      />
 
                       <button type="submit" className={styles.btnPrimaryFull}>
                         <span>Book Free Demo Class</span>
                         <ArrowForwardIcon className={styles.iconSm} />
                       </button>
-
-                      <p className={styles.formFootnote}>Includes free portfolio review &amp; career roadmap call.</p>
                     </form>
                   )}
                 </div>
@@ -689,33 +505,9 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
           </div>
         </section>
 
-        {/* 3. Continuous Horizontal Marquee — Prime Hiring Destinations */}
-        <section className={styles.marqueeSection} aria-labelledby="hiring-heading">
-          <div className={styles.container}>
-            <div className={styles.marqueeHeader}>
-              <h2 id="hiring-heading" className={styles.marqueeTitle}>
-                Where Netcoder Builders Get Hired
-              </h2>
-              <span className={styles.monoMuted}>500+ Hiring Partners Across India</span>
-            </div>
-          </div>
 
-          <div className={styles.marqueeViewport} aria-label="Hiring partner companies marquee">
-            <div className={styles.marqueeTrack}>
-              {[...PARTNER_BRANDS, ...PARTNER_BRANDS].map((brand, idx) => (
-                <div key={`${brand.name}-${idx}`} className={styles.partnerTile}>
-                  <span className={styles.partnerLogoWrap}>{brand.mark}</span>
-                  <div className={styles.partnerTextWrap}>
-                    <strong>{brand.name}</strong>
-                    <small>{brand.tagline}</small>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* 4. Explore Top Career Domains */}
+        {/* 3. Explore Top Career Domains */}
         <section className={styles.sectionSubtle} aria-labelledby="domains-heading">
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
@@ -728,141 +520,98 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
             </div>
 
             <div className={styles.domainsGrid}>
-              {CAREER_DOMAINS.map(({ title, desc, programKey, Icon }) => (
-                <button
+              {CAREER_DOMAINS.slice(0, 4).map(({ title, desc, skills, courseId, Icon }) => (
+                <Link
                   key={title}
-                  type="button"
                   className={styles.domainCard}
-                  onClick={() => selectDomain(programKey)}
+                  href={`/courses#program-${courseId}`}
                 >
                   <div className={styles.domainCardTop}>
                     <span className={styles.iconSquare}>
-                      <Icon className={styles.iconMd} />
+                      <Icon className={styles.domainIcon} />
                     </span>
                     <h3>{title}</h3>
                     <p>{desc}</p>
+                    <div className={styles.domainSkills} aria-label="Key skills">
+                      {skills.map((skill) => <span key={skill}>{skill}</span>)}
+                    </div>
                   </div>
                   <span className={styles.domainAction}>
                     <span>See Programs</span>
                     <ArrowForwardIcon className={styles.iconXs} />
                   </span>
-                </button>
+                </Link>
               ))}
             </div>
+            <Link
+              href="/dashboard/explore"
+              className={styles.domainsExploreButton}
+            >
+              Explore all courses
+            </Link>
           </div>
         </section>
 
-        {/* 5. Mentorship Programs Interactive Tabbed Spotlight */}
-        <section id="programs" className={styles.sectionLight} aria-labelledby="programs-heading">
+        {/* 4. Student Placements and Industry Demand */}
+        <section className={styles.partnersSection} aria-label="Student placements and industry demand">
           <div className={styles.container}>
-            <div className={styles.sectionHeaderSpread}>
-              <div>
-                <h2 id="programs-heading" className={styles.sectionTitle}>
-                  Mentorship Programs
-                </h2>
-                <p className={styles.sectionSubtitle}>
-                  Choose your track, build production-grade projects, and unlock dedicated placement support.
+            <div className={styles.partnersBlock} aria-labelledby="placements-heading">
+              <header className={styles.partnersHeader}>
+                <span className={styles.partnersEyebrow}>Student Placements</span>
+                <h2 id="placements-heading" className={styles.partnersTitle}>Where Our Students Are Placed</h2>
+                <p className={styles.partnersDescription}>
+                  Our students have successfully launched their careers with growing technology companies, digital agencies, and innovative startups across different industries.
                 </p>
+              </header>
+
+              <div className={styles.placementLogoRows} aria-label="Companies where students have been placed">
+                {[PLACEMENT_LOGOS.slice(0, 6), PLACEMENT_LOGOS.slice(6)].map((row, rowIndex) => (
+                  <div key={rowIndex} className={rowIndex === 1 ? styles.logoViewport + " " + styles.logoViewportReverse : styles.logoViewport}>
+                    <div className={`${styles.logoTrack} ${styles.placementLogoTrack}`}>
+                      {[0, 1, 2].map((repeat) => (
+                        <div key={repeat} className={styles.logoSet} aria-hidden={repeat > 0}>
+                          {row.map((logo) => (
+                            <div key={logo.name} className={styles.companyLogoCard}>
+                              <img src={logo.src} alt={repeat === 0 ? logo.name : ""} loading="lazy" />
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <span className={styles.monoBadge}>2026 Industry Curriculum</span>
             </div>
 
-            <div className={styles.tabsBar} role="tablist" aria-label="Mentorship Program Categories">
-              {(Object.keys(PROGRAMS) as ProgramKey[]).map((key) => {
-                const active = activeProgram === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`${styles.tabBtn} ${active ? styles.tabBtnActive : ""}`}
-                    onClick={() => setActiveProgram(key)}
-                  >
-                    {PROGRAMS[key].tabLabel}
-                  </button>
-                );
-              })}
-            </div>
+            <div className={styles.industryBlock} aria-labelledby="industry-heading">
+              <header className={styles.partnersHeader}>
+                <span className={styles.partnersEyebrow}>Industry Demand</span>
+                <h2 id="industry-heading" className={styles.partnersTitle}>Companies With High Demand For Skilled Professionals</h2>
+                <p className={styles.partnersDescription}>
+                  These leading organizations consistently seek talented professionals with strong technical, design, marketing, and business skills.
+                </p>
+              </header>
 
-            <article className={styles.spotlightCard}>
-              <div className={styles.spotlightLeft}>
-                <div className={styles.badgeRow}>
-                  <span className={styles.pillOrange}>AI-Powered</span>
-                  <span className={styles.pillGreen}>100% Placement Assistance</span>
-                </div>
-
-                <h3 className={styles.spotlightTitle}>{program.title}</h3>
-                <p className={styles.spotlightDesc}>{program.desc}</p>
-
-                <div className={styles.checklistRow}>
-                  <div className={styles.checkItem}>
-                    <CheckCircleIcon className={styles.iconPrimary} />
-                    <span>Live Mentor Sessions</span>
-                  </div>
-                  <div className={styles.checkItem}>
-                    <CheckCircleIcon className={styles.iconPrimary} />
-                    <span>Real-World Case Studies</span>
-                  </div>
-                  <div className={styles.checkItem}>
-                    <CheckCircleIcon className={styles.iconPrimary} />
-                    <span>Mock Tech Interviews</span>
-                  </div>
-                </div>
-
-                <div className={styles.spotlightMetrics}>
-                  <div>
-                    <p className={styles.metricLabel}>Covered Projects</p>
-                    <p className={styles.metricVal}>{program.projects}</p>
-                  </div>
-                  <div>
-                    <p className={styles.metricLabel}>Duration</p>
-                    <p className={styles.metricVal}>{program.duration}</p>
-                  </div>
-                  <div>
-                    <p className={styles.metricLabel}>Average Salary</p>
-                    <p className={`${styles.metricVal} ${styles.metricGreen}`}>{program.salary}</p>
-                  </div>
-                </div>
-
-                <div className={styles.cardActions}>
-                  <button
-                    type="button"
-                    className={styles.btnPrimary}
-                    onClick={() => openCallbackModal("Download Program Curriculum", program.title)}
-                  >
-                    <DownloadIcon className={styles.iconSm} />
-                    <span>Download Curriculum</span>
-                  </button>
-                  <Link href={`/login?next=/dashboard/courses/${program.lmsCourseId}`} className={styles.btnSecondary}>
-                    <span>Open in Student LMS</span>
-                  </Link>
-                </div>
-              </div>
-
-              <div className={styles.blueprintCard}>
-                <div className={styles.blueprintTop}>
-                  <span className={styles.blueprintTag}>STACK_BLUEPRINT.JSON</span>
-                  <span className={styles.blueprintLive}>LIVE COHORT</span>
-                </div>
-                <div className={styles.blueprintGrid}>
-                  {program.stack.map(([step, tech]) => (
-                    <div key={step} className={styles.blueprintCell}>
-                      <p className={styles.blueprintStep}>{step}</p>
-                      <p className={styles.blueprintTech}>{tech}</p>
+              <div className={styles.logoViewport} aria-label="Companies with demand for skilled professionals">
+                <div className={styles.logoTrack}>
+                  {[...INDUSTRY_LOGOS, ...INDUSTRY_LOGOS].map((logo, index) => (
+                    <div key={logo.name + "-" + index} className={styles.companyLogoCard}>
+                      <img
+                        src={logo.src}
+                        alt={index < INDUSTRY_LOGOS.length ? logo.name : ""}
+                        aria-hidden={index >= INDUSTRY_LOGOS.length}
+                        className={logo.name === "Apple" ? styles.appleCompanyLogo : undefined}
+                        loading="lazy"
+                      />
                     </div>
                   ))}
                 </div>
-                <div className={styles.blueprintFooter}>
-                  <span>Next Batch Starts</span>
-                  <strong>Monday · 8:00 PM IST</strong>
-                </div>
               </div>
-            </article>
+            </div>
           </div>
         </section>
 
-        {/* 6. Explore Netcoder LMS Courses with Proper Category & Level Toggle */}
+        {/* 6. Explore Netcoder LMS Courses */}
         <section id="home-courses" className={styles.sectionSubtle} aria-labelledby="featured-courses-heading">
           <div className={styles.container}>
             <div className={styles.sectionHeaderSpread}>
@@ -871,7 +620,7 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                   Explore Netcoder LMS Courses
                 </h2>
                 <p className={styles.sectionSubtitle}>
-                  Toggle course categories below, inspect classes and syllabus structure, and add courses directly to your Student LMS.
+                  Browse the full LMS course list, filter by category, search by skill, and move through the catalog with pagination.
                 </p>
               </div>
               <Link href="/courses" className={styles.btnSecondary}>
@@ -879,217 +628,12 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                 <ArrowForwardIcon className={styles.iconSm} />
               </Link>
             </div>
-
-            <div className={styles.courseFilterToolbar}>
-              <div className={styles.pillTabsRowInline} role="tablist" aria-label="Course category toggle">
-                {COURSE_CATEGORIES.map((category) => {
-                  const active = courseCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      className={`${styles.pillTabBtn} ${active ? styles.pillTabActive : ""}`}
-                      onClick={() => {
-                        setCourseCategory(category);
-                        setShowAllCourses(false);
-                      }}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className={styles.courseControlsRight}>
-                <select
-                  aria-label="Filter courses by difficulty level"
-                  value={courseLevel}
-                  onChange={(e) => {
-                    setCourseLevel(e.target.value);
-                    setShowAllCourses(false);
-                  }}
-                  className={styles.compactSelect}
-                >
-                  <option value="">All Levels</option>
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
-                <input
-                  type="search"
-                  aria-label="Search homepage courses"
-                  placeholder="Search courses..."
-                  value={courseSearch}
-                  onChange={(e) => setCourseSearch(e.target.value)}
-                  className={styles.compactSearch}
-                />
-              </div>
-            </div>
-
-            <p className={styles.courseCountText} role="status">
-              Showing {visibleCourses.length} of {filteredCourses.length} courses
-            </p>
-
-            {visibleCourses.length === 0 ? (
-              <div className={styles.emptyBox}>
-                <p>No courses matched your current toggle filter.</p>
-                <button
-                  type="button"
-                  className={styles.btnPrimary}
-                  onClick={() => {
-                    setCourseCategory("All");
-                    setCourseLevel("");
-                    setCourseSearch("");
-                  }}
-                >
-                  Show All Courses
-                </button>
-              </div>
-            ) : (
-              <div className={styles.coursesGrid}>
-                {visibleCourses.map((course, idx) => (
-                  <article key={course.id} className={styles.courseCard}>
-                    <div className={styles.courseBanner}>
-                      <Image
-                        src={course.banner}
-                        alt={course.title}
-                        fill
-                        priority={idx < 3}
-                        sizes="(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      />
-                      <span className={styles.feeBadge}>
-                        {course.priceType === "Free" ? "Free" : course.priceLabel}
-                      </span>
-                    </div>
-                    <div className={styles.courseBody}>
-                      <div className={styles.courseMetaRow}>
-                        <span className={styles.pillOrangeSm}>{course.category}</span>
-                        <span className={styles.courseLevelText}>{course.level}</span>
-                      </div>
-                      <h3>{course.title}</h3>
-                      <p>{course.subtitle}</p>
-                      <div className={styles.courseSpecs}>
-                        <span>{course.totalClasses} Classes</span>
-                        <span>&middot;</span>
-                        <span>{course.moduleCount} Modules</span>
-                        <span>&middot;</span>
-                        <span>{course.durationLabel}</span>
-                      </div>
-                      <div className={styles.courseCardActions}>
-                        <Link
-                          href={`/login?next=/dashboard/courses/${course.id}`}
-                          className={styles.btnPrimarySm}
-                        >
-                          Select in LMS &rarr;
-                        </Link>
-                        <Link href={`/courses#program-${course.id}`} className={styles.btnSecondarySm}>
-                          Course Info
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-
-            {filteredCourses.length > 6 && (
-              <div className={styles.courseToggleFooter}>
-                <button
-                  type="button"
-                  className={styles.btnSecondary}
-                  onClick={() => setShowAllCourses((prev) => !prev)}
-                >
-                  {showAllCourses
-                    ? "Show Top 6 Courses"
-                    : `Show All ${filteredCourses.length} Courses`}
-                </button>
-                <Link href="/courses" className={styles.btnPrimary}>
-                  Open Full Catalog &amp; Syllabus &rarr;
-                </Link>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* 7. Impact That Speaks for Itself & Placement Report 2025-26 */}
-        <section className={styles.sectionLight} aria-labelledby="impact-heading">
-          <div className={styles.container}>
-            <div className={styles.impactGrid}>
-              <div className={styles.impactLeft}>
-                <div className={styles.sectionHeader}>
-                  <h2 id="impact-heading" className={styles.sectionTitle}>
-                    Impact That Speaks for Itself
-                  </h2>
-                  <p className={styles.sectionSubtitle}>
-                    Join a fast-growing community of builders, analysts, and designers turning practical skills into real careers.
-                  </p>
-                </div>
-
-                <div className={styles.impactCardsGrid}>
-                  <div className={styles.impactCard}>
-                    <p className={`${styles.impactNumber} ${styles.accentText}`}>45K+</p>
-                    <p className={styles.impactName}>Students Trained</p>
-                    <p className={styles.impactNote}>Empowering careers across India since 2016</p>
-                  </div>
-                  <div className={styles.impactCard}>
-                    <p className={styles.impactNumber}>1.8K+</p>
-                    <p className={styles.impactName}>Internships Completed</p>
-                    <p className={styles.impactNote}>Live client &amp; product engineering sprints</p>
-                  </div>
-                  <div className={styles.impactCard}>
-                    <p className={styles.impactNumber}>35+</p>
-                    <p className={styles.impactName}>Training Domains</p>
-                    <p className={styles.impactNote}>From MERN &amp; AI to UI/UX &amp; Cyber Security</p>
-                  </div>
-                  <div className={styles.impactCard}>
-                    <p className={`${styles.impactNumber} ${styles.metricGreen}`}>850K+</p>
-                    <p className={styles.impactName}>Learners on YouTube</p>
-                    <p className={styles.impactNote}>@netcodertech &middot; 2,400+ Free Tutorials</p>
-                  </div>
-                </div>
-              </div>
-
-              <aside className={styles.placementCard}>
-                <div>
-                  <span className={styles.monoEyebrow}>Verified Outcomes</span>
-                  <h3 className={styles.placementTitle}>Placement Report 2025&ndash;26</h3>
-                  <p className={styles.placementDesc}>
-                    Explore verified salary hikes, hiring partner breakdowns, and role transitions across all Netcoder cohorts.
-                  </p>
-                </div>
-
-                <div className={styles.placementMetricsStack}>
-                  <div className={styles.placementRow}>
-                    <span>Median Salary Hike</span>
-                    <strong className={styles.metricGreen}>90%</strong>
-                  </div>
-                  <div className={styles.placementRow}>
-                    <span>Students Placed</span>
-                    <strong>280+</strong>
-                  </div>
-                  <div className={styles.placementRow}>
-                    <span>Highest Package</span>
-                    <strong className={styles.accentText}>₹18 LPA</strong>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  className={styles.btnPrimaryFull}
-                  onClick={() => openCallbackModal("Download Placement Report 2025-26")}
-                >
-                  <DownloadIcon className={styles.iconSm} />
-                  <span>Download Placement Report</span>
-                </button>
-              </aside>
-            </div>
+            <ExploreCoursesView embedded />
           </div>
         </section>
 
         {/* 8. Horizontal Scrollable Alumni Success Stories (WSCubeTech Style Before -> After Transitions) */}
-        <section className={styles.sectionSubtle} aria-labelledby="alumni-heading">
+        <section className={`${styles.sectionSubtle} ${styles.alumniSection}`} aria-labelledby="alumni-heading">
           <div className={styles.container}>
             <div className={styles.sectionHeaderSpread}>
               <div>
@@ -1122,7 +666,7 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
             </div>
 
             <div ref={alumniTrackRef} className={styles.alumniScrollTrack}>
-              {ALUMNI_STORIES.map((story) => (
+              {ALUMNI_STORIES.map((story, index) => (
                 <article key={story.name} className={styles.alumniCard}>
                   <div className={styles.alumniVisual}>
                     <Image
@@ -1131,97 +675,23 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                       fill
                       sizes="(max-width: 720px) 85vw, 310px"
                     />
+                    <span className={styles.alumniStoryIndex}>STORY 0{index + 1}</span>
+                    <div className={styles.alumniJourney}>
+                      <span>{story.before}</span>
+                      <strong><span aria-hidden="true">&rarr;</span> {story.after}</strong>
+                    </div>
                   </div>
                   <div className={styles.alumniBody}>
-                    <div className={styles.transitionStrip}>
-                      <span>Pre: {story.before}</span>
-                      <strong>&rarr; {story.after}</strong>
-                    </div>
-
                     <div className={styles.alumniTopRow}>
                       <div>
                         <h3>{story.name}</h3>
-                        <small>{story.after}</small>
+                        <small>Netcoder learner</small>
                       </div>
-                      <button
-                        type="button"
-                        className={styles.playStoryBtn}
-                        aria-label={`Hear ${story.name} story`}
-                        onClick={() => openCallbackModal(`Alumni Story · ${story.name}`, story.after)}
-                      >
-                        <PlayArrowIcon className={styles.iconSm} />
-                      </button>
                     </div>
-                    <p className={styles.alumniQuote}>{story.quote}</p>
+                    <blockquote className={styles.alumniQuote}>{story.quote}</blockquote>
                   </div>
                 </article>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 9. Explore Your Career Fit */}
-        <section className={styles.sectionLight} aria-labelledby="career-fit-heading">
-          <div className={styles.container}>
-            <div className={styles.sectionHeader}>
-              <h2 id="career-fit-heading" className={styles.sectionTitle}>
-                Explore Your Career Fit
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                Compare Indian market salary bands, active job openings, and 10-year projected growth before picking your track.
-              </p>
-            </div>
-
-            <div className={styles.pillTabsRow} role="tablist" aria-label="Career Fit Domains">
-              {(Object.keys(FIT_DATA) as ProgramKey[]).map((key) => {
-                const active = activeFit === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`${styles.pillTabBtn} ${active ? styles.pillTabActive : ""}`}
-                    onClick={() => setActiveFit(key)}
-                  >
-                    {FIT_DATA[key].tabLabel}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className={styles.fitCard}>
-              <div className={styles.fitLeft}>
-                <div>
-                  <h3 className={styles.fitTitle}>{fit.title}</h3>
-                  <p className={styles.fitDesc}>{fit.desc}</p>
-                </div>
-                <div className={styles.fitMetrics}>
-                  <div>
-                    <p className={`${styles.fitNum} ${styles.accentText}`}>{fit.openings}</p>
-                    <p className={styles.fitLabel}>Job openings in India</p>
-                  </div>
-                  <div>
-                    <p className={`${styles.fitNum} ${styles.metricGreen}`}>{fit.growth}</p>
-                    <p className={styles.fitLabel}>Projected 10+ yr growth</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.fitRight}>
-                <div className={styles.fitRightTop}>
-                  <span>AVG. BASE SALARY IN INDIA</span>
-                  <small>Updated last month</small>
-                </div>
-                <div className={styles.fitRolesGrid}>
-                  {fit.roles.map(([role, sal]) => (
-                    <div key={role} className={styles.fitRoleTile}>
-                      <span className={styles.fitRoleName}>{role}</span>
-                      <span className={styles.fitRoleSalary}>{sal}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -1257,59 +727,6 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                       <span>{review.role}</span>
                     </div>
                   </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 11. Recommended Professional Certificates */}
-        <section className={styles.sectionLight} aria-labelledby="certs-heading">
-          <div className={styles.container}>
-            <div className={styles.sectionHeaderSpread}>
-              <div>
-                <h2 id="certs-heading" className={styles.sectionTitle}>
-                  Recommended Professional Certificates
-                </h2>
-                <p className={styles.sectionSubtitle}>
-                  Most enrolled certification tracks with live mentorship and career placement assistance.
-                </p>
-              </div>
-              <Link href="/courses" className={styles.textLinkInline}>
-                Explore all courses &rarr;
-              </Link>
-            </div>
-
-            <div className={styles.certsGrid}>
-              {RECOMMENDED_CERTS.map((cert) => (
-                <article key={cert.title} className={styles.certCard}>
-                  <div className={styles.certBody}>
-                    <div className={styles.certTop}>
-                      <span className={styles.pillOrange}>{cert.badge}</span>
-                      <span className={styles.ratingGreen}>{cert.rating}</span>
-                    </div>
-                    <h3>{cert.title}</h3>
-                    <ul className={styles.certList}>
-                      {cert.bullets.map((bullet) => (
-                        <li key={bullet}>
-                          <CheckIcon className={styles.iconPrimaryXs} />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <footer className={styles.certFooter}>
-                    <button
-                      type="button"
-                      className={styles.btnPrimarySm}
-                      onClick={() => openCallbackModal("View Course Curriculum", cert.title)}
-                    >
-                      View Curriculum
-                    </button>
-                    <Link href={`/login?next=/dashboard/courses/${cert.courseId}`} className={styles.btnSecondarySm}>
-                      Select in LMS
-                    </Link>
-                  </footer>
                 </article>
               ))}
             </div>
@@ -1371,96 +788,6 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
           </div>
         </section>
 
-        {/* 13. Upskill with Free Resources */}
-        <section id="resources" className={styles.sectionLight} aria-labelledby="resources-heading">
-          <div className={styles.container}>
-            <div className={styles.freeResourcesBox}>
-              <div className={styles.freeResourcesLeft}>
-                <span className={styles.monoEyebrow}>Zero-Cost Learning</span>
-                <h2 id="resources-heading" className={styles.freeResourcesTitle}>
-                  Upskill with our Free Resources
-                </h2>
-                <p>
-                  Practice with interactive tutorials, code runners, coding quizzes, and downloadable cheat sheets built
-                  to lift your career at zero cost.
-                </p>
-                <Link href="/resources" className={styles.btnPrimary}>
-                  <span>Explore Now</span>
-                  <ArrowForwardIcon className={styles.iconSm} />
-                </Link>
-              </div>
-
-              <div className={styles.freeResourcesGrid}>
-                <Link href={{ pathname: "/resources", query: { subject: "dsa" } }} className={styles.resourceTile}>
-                  <TerminalIcon className={styles.iconPrimary} />
-                  <span>DSA Tutorial</span>
-                </Link>
-                <Link href={{ pathname: "/resources", query: { subject: "python" } }} className={styles.resourceTile}>
-                  <CodeBlocksIcon className={styles.iconPrimary} />
-                  <span>Python Tutorial</span>
-                </Link>
-                <Link href={{ pathname: "/resources", query: { subject: "javascript" } }} className={styles.resourceTile}>
-                  <CodeBlocksIcon className={styles.iconPrimary} />
-                  <span>JavaScript Guide</span>
-                </Link>
-                <Link href="/resources" className={styles.resourceTile}>
-                  <TerminalIcon className={styles.iconPrimary} />
-                  <span>Practice Studio</span>
-                </Link>
-                <Link href="/courses" className={styles.resourceTile}>
-                  <QuizIcon className={styles.iconPrimary} />
-                  <span>Coding Quizzes</span>
-                </Link>
-                <a href="#masterclasses" className={styles.resourceTile}>
-                  <CastEducationIcon className={styles.iconPrimary} />
-                  <span>Masterclasses</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 14. Free Masterclasses */}
-        <section id="masterclasses" className={styles.sectionSubtle} aria-labelledby="masterclasses-heading">
-          <div className={styles.container}>
-            <div className={styles.sectionHeaderSpread}>
-              <div>
-                <h2 id="masterclasses-heading" className={styles.sectionTitle}>
-                  Free Masterclasses
-                </h2>
-                <p className={styles.sectionSubtitle}>
-                  Expert-led interactive live sessions to deepen your skills before joining a cohort.
-                </p>
-              </div>
-              <Link href="/learning" className={styles.textLinkInline}>
-                See all learning formats &rarr;
-              </Link>
-            </div>
-
-            <div className={styles.masterclassGrid}>
-              {MASTERCLASSES.map((session) => (
-                <article key={session.title} className={styles.masterclassCard}>
-                  <div>
-                    <div className={styles.masterclassTop}>
-                      <span className={styles.pillGreen}>LIVE WEBINAR</span>
-                      <span className={styles.monoMuted}>{session.time}</span>
-                    </div>
-                    <h3>{session.title}</h3>
-                    <p>{session.mentor}</p>
-                  </div>
-                  <button
-                    type="button"
-                    className={styles.btnPrimaryFull}
-                    onClick={() => openCallbackModal("Reserve Free Masterclass Seat", session.title)}
-                  >
-                    Reserve Free Seat
-                  </button>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* 15. Founder's Message */}
         <section id="founder" className={styles.sectionLight} aria-labelledby="founder-heading">
           <div className={styles.container}>
@@ -1499,17 +826,25 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
         {/* 16. Meet the Mentors */}
         <section className={styles.sectionSubtle} aria-labelledby="mentors-heading">
           <div className={styles.container}>
-            <div className={styles.sectionHeader}>
-              <h2 id="mentors-heading" className={styles.sectionTitle}>
-                Meet the Mentors
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                Learn directly from practicing engineers, data leads, and growth specialists.
-              </p>
+            <div className={styles.mentorsIntro}>
+              <div className={styles.mentorsIntroCopy}>
+                <span className={styles.mentorsEyebrow}>THE PEOPLE BEHIND YOUR PROGRESS</span>
+                <h2 id="mentors-heading" className={styles.mentorsTitle}>
+                  Meet the mentors who <span>make it practical.</span>
+                </h2>
+                <p className={styles.mentorsSubtitle}>
+                  Learn directly from practicing engineers, data leads, and growth specialists.
+                  Get guidance from people who bring real industry experience into every session.
+                </p>
+              </div>
+              <div className={styles.mentorsCount} aria-label="Four mentors">
+                <strong>04</strong>
+                <span>MENTORS<br />ONE SHARED GOAL</span>
+              </div>
             </div>
 
             <div className={styles.mentorsGrid}>
-              {MENTORS.map((mentor) => (
+              {MENTORS.map((mentor, index) => (
                 <article key={mentor.name} className={styles.mentorCard}>
                   <div className={styles.mentorPhotoFrame}>
                     <Image
@@ -1518,11 +853,16 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                       fill
                       sizes="(max-width: 720px) 100vw, 280px"
                     />
+                    <span className={styles.mentorNumber} aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <span className={styles.mentorExperience}>{mentor.experience}</span>
                   </div>
                   <div className={styles.mentorCardBody}>
+                    <span className={styles.mentorSpecialty}>{mentor.specialty}</span>
                     <h3>{mentor.name}</h3>
-                    <small>{mentor.role}</small>
-                    <p>{mentor.exp}</p>
+                    <p>{mentor.role}</p>
+                    <span className={styles.mentorCardRule} aria-hidden="true" />
                   </div>
                 </article>
               ))}
@@ -1588,7 +928,7 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                       required
                       placeholder="Full Name"
                       value={modalName}
-                      onChange={(e) => setModalName(e.target.value)}
+                      onChange={(e) => setModalName(e.target.value.replace(/[^\p{L}\p{M} ]/gu, ""))}
                     />
                   </div>
                   <div className={styles.formField}>
@@ -1596,10 +936,14 @@ export default function AcademyHome({ courses }: { courses: AcademyCoursePreview
                     <input
                       id="modal-phone"
                       type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      title="Enter a 10-digit phone number"
                       required
-                      placeholder="Phone Number (+91)"
+                      placeholder="9876543210"
                       value={modalPhone}
-                      onChange={(e) => setModalPhone(e.target.value)}
+                      onChange={(e) => setModalPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                     />
                   </div>
                   <div className={styles.formField}>
