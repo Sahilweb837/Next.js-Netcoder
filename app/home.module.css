@@ -3316,7 +3316,7 @@
 
 .programSpotlightSection {
   padding-block: clamp(3.5rem, 7vw, 5.75rem);
-  background: #fffaf7;
+  background: #fff;
   border-block: 1px solid #f0e5df;
 }
 
@@ -3380,7 +3380,7 @@
   padding: clamp(1.35rem, 3vw, 2.5rem);
   border: 1px solid #eee1d8;
   border-radius: 12px;
-  background: #fff;
+  background: #fffaf7;
   box-shadow: 0 12px 34px rgb(58 37 26 / 5%);
 }
 
@@ -3640,6 +3640,152 @@
 .referenceHeroTitle span {
   display: inline-block;
   color: var(--light-on-surface);
+}
+
+.topRatedSection {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: #fff;
+}
+
+.topRatedHeader {
+  margin-bottom: 1.75rem;
+}
+
+.topRatedHeader h2 {
+  margin: .25rem 0 .5rem;
+  color: var(--light-on-surface);
+  font-family: var(--heading-font);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -.045em;
+}
+
+.topRatedHeader p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.topRatedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.topRatedActions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.topRatedButtonLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.topRatedCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 270px;
+  padding: clamp(1.25rem, 2.5vw, 1.8rem);
+  border: 1px solid #eee5df;
+  background: #fff;
+  color: var(--light-on-surface);
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.topRatedCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-orange);
+  background: var(--brand-orange);
+  color: #fff;
+}
+
+.topRatedCard:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 3px;
+}
+
+.topRatedIcon {
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  flex: 0 0 4.25rem;
+  place-items: center;
+  background: #fff2ed;
+  color: var(--brand-orange);
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.topRatedIconSvg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.topRatedCard:hover .topRatedIcon {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+.topRatedCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  text-align: center;
+}
+
+.topRatedCardBody strong {
+  font-size: 1.16rem;
+  line-height: 1.25;
+}
+
+.topRatedDescription {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+  transition: color .2s ease;
+}
+
+.topRatedCard:hover .topRatedDescription {
+  color: rgb(255 255 255 / 90%);
+}
+
+.topRatedLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .25rem;
+  color: var(--brand-orange);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.topRatedCard:hover .topRatedLink {
+  color: #fff;
+}
+
+.topRatedArrow {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 640px) {
+  .topRatedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topRatedCard,
+  .topRatedIcon,
+  .topRatedDescription {
+    transition: none;
+  }
 }
 
 .referenceHeroDescription {

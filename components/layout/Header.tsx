@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navigation from "./Navigation";
 
 const navItems = [
@@ -30,9 +30,17 @@ const onlineLinks = [
 export default function Header() {
   const [activeMenu, setActiveMenu] = useState<(typeof navItems)[number]["id"] | null>(null);
   const [activeCategory, setActiveCategory] = useState<(typeof courseCategories)[number]["id"]>("design");
+  const [isScrolled, setIsScrolled] = useState(false);
   const category = courseCategories.find((item) => item.id === activeCategory) ?? courseCategories[0];
 
-  return <header className="imported-header" onMouseLeave={() => setActiveMenu(null)}>
+  useEffect(() => {
+    const updateScrolled = () => setIsScrolled(window.scrollY > 8);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
+
+  return <header className={`imported-header${isScrolled ? " is-scrolled" : ""}`} onMouseLeave={() => setActiveMenu(null)}>
     <div className="imported-header-inner">
       <Link href="/" className="imported-brand" aria-label="Netcoder Technology home"><Image src="/site-assets/images/logo.png" alt="Netcoder Technology" width={220} height={80} priority /></Link>
       <nav className="imported-primary-nav" aria-label="Primary navigation">
@@ -48,7 +56,6 @@ export default function Header() {
         <div className="imported-mega-rail">
           <p className="imported-mega-label">Course categories</p>
           <button type="button" className="imported-mega-category is-active" aria-current="true"><strong>Online Professional Courses</strong><span><b aria-hidden="true">→</b></span></button>
-          <Link href="/courses" className="imported-all-link">All courses <span aria-hidden="true">→</span></Link>
         </div>
         <div className="imported-mega-main">
           <div className="imported-mega-groups"><section className="imported-menu-group" aria-live="polite"><h3>Online Professional Courses</h3>{onlineLinks.map(([label, href]) => <Link key={label} href={href}>{label}<span aria-hidden="true">↗</span></Link>)}</section></div>

@@ -8,11 +8,10 @@ import { useGSAP } from "@gsap/react";
 import { CheckCircleIcon } from "./AcademyIcons";
 import styles from "@/app/home.module.css";
 import HeroSection from "./sections/hero";
+import TopRatedCoursesSection from "./sections/top-rated-courses";
 import TracksSection from "./sections/tracks";
-import CareerPathsSection from "./sections/career-paths";
 import PathFinderSection from "./sections/path-finder";
 import PlacementsSection from "./sections/placements";
-import BuildShipSection from "./sections/build-ship";
 import LearnerStoriesSection from "./sections/learner-stories";
 import StudentViewsSection from "./sections/student-views";
 import CampusSection from "./sections/campus";
@@ -103,19 +102,15 @@ export default function AcademyHome() {
       <main id="main">
         <HeroSection />
 
-        <TracksSection />
+        <TopRatedCoursesSection />
 
-        {/* 3. Explore Top Career Domains */}
-        <CareerPathsSection />
+        <TracksSection />
 
         {/* 3b. Interactive Path Finder */}
         <PathFinderSection openCallbackModal={openCallbackModal} />
 
         {/* 4. Student Placements and Industry Demand */}
         <PlacementsSection />
-
-        {/* 5. Student course discovery showcase */}
-        <BuildShipSection />
 
         {/* 8. Horizontal Scrollable Alumni Success Stories (WSCubeTech Style Before -> After Transitions) */}
         <LearnerStoriesSection />
