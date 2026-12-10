@@ -9,6 +9,7 @@ import { CheckCircleIcon } from "./AcademyIcons";
 import styles from "@/app/home.module.css";
 import HeroSection from "./sections/hero";
 import TopRatedCoursesSection from "./sections/top-rated-courses";
+import CourseExplorerSection from "./sections/course-explorer";
 import TracksSection from "./sections/tracks";
 import PathFinderSection from "./sections/path-finder";
 import PlacementsSection from "./sections/placements";
@@ -103,6 +104,8 @@ export default function AcademyHome() {
         <HeroSection />
 
         <TopRatedCoursesSection />
+
+        <CourseExplorerSection />
 
         <TracksSection />
 
