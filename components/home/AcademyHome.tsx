@@ -11,7 +11,6 @@ import HeroSection from "./sections/hero";
 import TopRatedCoursesSection from "./sections/top-rated-courses";
 import CourseExplorerSection from "./sections/course-explorer";
 import TracksSection from "./sections/tracks";
-import PathFinderSection from "./sections/path-finder";
 import PlacementsSection from "./sections/placements";
 import LearnerStoriesSection from "./sections/learner-stories";
 import StudentViewsSection from "./sections/student-views";
@@ -108,9 +107,6 @@ export default function AcademyHome() {
         <CourseExplorerSection />
 
         <TracksSection />
-
-        {/* 3b. Interactive Path Finder */}
-        <PathFinderSection openCallbackModal={openCallbackModal} />
 
         {/* 4. Student Placements and Industry Demand */}
         <PlacementsSection />
