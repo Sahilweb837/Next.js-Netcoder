@@ -10,6 +10,8 @@ import styles from "@/app/home.module.css";
 import HeroSection from "./sections/hero";
 import TopRatedCoursesSection from "./sections/top-rated-courses";
 import CourseExplorerSection from "./sections/course-explorer";
+import StudentMenuSection from "./sections/student-menu";
+import FreeResourcesSection from "./sections/free-resources/FreeResourcesSection";
 import TracksSection from "./sections/tracks";
 import PlacementsSection from "./sections/placements";
 import LearnerStoriesSection from "./sections/learner-stories";
@@ -105,6 +107,10 @@ export default function AcademyHome() {
         {/* <TopRatedCoursesSection /> */}
 
         <CourseExplorerSection />
+
+        <StudentMenuSection />
+
+        <FreeResourcesSection />
 
  
         {/* 4. Student Placements and Industry Demand */}

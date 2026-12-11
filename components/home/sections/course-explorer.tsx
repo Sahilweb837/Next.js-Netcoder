@@ -75,7 +75,7 @@ export default function CourseExplorerSection() {
           {visibleCourses.map((course) => (
             <Link className={styles.courseExplorerCard} href={course.href} key={course.title} data-course-card>
               <div className={styles.courseExplorerImage}>
-                <Image src={course.image} alt="" fill sizes="(max-width: 680px) 86vw, 46vw" />
+                <Image src={course.image} alt="" fill sizes="(max-width: 380px) 88vw, (max-width: 680px) 84vw, (max-width: 980px) 44vw, 30vw" />
                 <span className={styles.courseExplorerImageLabel}>{course.category}</span>
               </div>
               <div className={styles.courseExplorerCardBody}>
