@@ -102,29 +102,27 @@ export default function AcademyHome() {
       <main id="main">
         <HeroSection />
 
-        <TopRatedCoursesSection />
+        {/* <TopRatedCoursesSection /> */}
 
         <CourseExplorerSection />
 
-        <TracksSection />
-
+ 
         {/* 4. Student Placements and Industry Demand */}
-        <PlacementsSection />
-
+ 
         {/* 8. Horizontal Scrollable Alumni Success Stories (WSCubeTech Style Before -> After Transitions) */}
         <LearnerStoriesSection />
 
         {/* 10. Student Views */}
-        <StudentViewsSection />
+        {/* <StudentViewsSection /> */}
 
         {/* 12. Dharamshala Campus Only */}
-        <CampusSection openCallbackModal={openCallbackModal} />
+        {/* <CampusSection openCallbackModal={openCallbackModal} /> */}
 
         {/* 15. Founder's Message */}
         <FounderSection />
 
         {/* 16. Meet the Mentors */}
-        <MentorsSection />
+        {/* <MentorsSection /> */}
       </main>
 
       {/* Callback / Enrollment Modal */}

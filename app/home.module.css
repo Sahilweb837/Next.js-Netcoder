@@ -3747,9 +3747,28 @@
 .courseExplorerControls button:hover { border-color: var(--brand-orange); background: var(--brand-orange-soft); }
 
 @media (max-width: 680px) {
-  .courseExplorerHeader { align-items: flex-start; flex-direction: column; gap: .85rem; }
-  .courseExplorerRail { grid-auto-columns: minmax(0, 86%); }
-  .courseExplorerImage { height: 190px; }
+  .courseExplorerSection { padding-block: 2.75rem; }
+  .courseExplorerHeader { align-items: flex-start; flex-direction: column; gap: .7rem; margin-bottom: 1.2rem; }
+  .courseExplorerHeader h2 { max-width: 16ch; font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.12; }
+  .courseExplorerHeader p { max-width: 38ch; font-size: .92rem; line-height: 1.55; }
+  .courseExplorerAllLink { min-height: 44px; }
+  .courseExplorerTabs { gap: .5rem; margin-inline: -4%; padding: 0 4% .8rem; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .courseExplorerTabs::-webkit-scrollbar { display: none; }
+  .courseExplorerTab, .courseExplorerTabActive { min-height: 44px; padding-inline: .9rem; font-size: .82rem; scroll-snap-align: start; }
+  .courseExplorerRail { grid-auto-columns: minmax(0, 92%); gap: .8rem; margin-inline: -4%; padding-inline: 4%; scroll-padding-inline: 4%; }
+  .courseExplorerCard { border-radius: 16px; }
+  .courseExplorerImage { height: clamp(145px, 48vw, 190px); }
+  .courseExplorerCardBody { padding: .95rem; }
+  .courseExplorerCardBody h3 { font-size: 1.08rem; }
+  .courseExplorerCardBody p { min-height: 0; font-size: .88rem; }
+  .courseExplorerCardFoot { font-size: .75rem; }
+  .courseExplorerControls { margin-top: .8rem; }
+  .courseExplorerControls button { width: 44px; height: 44px; }
+}
+
+@media (max-width: 380px) {
+  .courseExplorerHint { max-width: 18ch; font-size: .7rem; }
+  .courseExplorerRail { grid-auto-columns: 96%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

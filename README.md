@@ -27,9 +27,10 @@ Production canonical links, social previews and the sitemap use `https://www.net
 | File or folder | Purpose |
 | --- | --- |
 | `app/page.tsx` and `app/home.module.css` | Homepage content and responsive path selection layout. |
-| `app/MainPages.tsx` | Courses, Resources, and Dashboard share this file. Each route's small `page.tsx` exports the corresponding component. |
 | `app/layout.tsx` and `app/globals.css` | Site layout, shared navigation, footer, typography, and responsive styling. |
-| `app/resources/{python,javascript,sql}/index.tsx` | Topic-specific resource pages. The adjacent `page.tsx` exposes each page through the App Router. |
+| Course landing routes such as `app/autocad/page.tsx` | Page-specific course JSX, outline, FAQs, and metadata. Shared responsive layout styles live in `app/course-landing.module.css`. |
+| `flow.md` | Folder responsibilities, page and data flow, common edit locations, and clean-code guidelines. |
+| `app/resources/` and `scripts/generate-resource-pages.mjs` | Topic and lesson routes; the generator creates lesson route entry points from resource definitions in `data/`. |
 | `app/courses/[courseSlug]/` | Course overview and individual lesson routes. |
 | `components/` | Header, navigation, footer, course and resource cards, lesson list, course progress, topic guide, button, and search input. |
 | `data/` and `types/` | Course information, lessons, resource links, and their TypeScript definitions. |

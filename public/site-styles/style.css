@@ -9496,6 +9496,131 @@ body:has(.services) .nc-home-roadmap .timeline-card p {
   }
 }
 
+/* Shared small-screen layout for the imported course detail pages. */
+@media (max-width: 760px) {
+  body:has(.imported-page .course-single) .course-single {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  body:has(.imported-page .course-single) .course-single > div:first-child {
+    min-height: 0;
+    padding: 0;
+  }
+
+  body:has(.imported-page .course-single) .course-single > div:first-child img {
+    width: min(100%, 440px);
+    max-height: 300px;
+    padding: .75rem;
+  }
+
+  body:has(.imported-page .course-single) .course-single > div:nth-child(2) h1,
+  body:has(.imported-page .course-single) .course-single > div:nth-child(2) h2 {
+    margin-bottom: .9rem;
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  body:has(.imported-page .course-single) .course-single > div:nth-child(2) p {
+    font-size: .95rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  body:has(.imported-page .course-single) .course-outline.container,
+  body:has(.imported-page .course-single) .tools-section.container {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  body:has(.imported-page .course-single) .course-outline .col {
+    gap: 1rem;
+  }
+
+  body:has(.imported-page .course-single) .course-outline .col ul {
+    min-width: 0;
+    flex: 1 1 100%;
+    padding-left: 0;
+  }
+
+  body:has(.imported-page .course-single) .course-outline .col ul li {
+    gap: .8rem;
+    margin-bottom: .85rem;
+    padding: 1rem;
+  }
+
+  body:has(.imported-page .course-single) .course-outline .col ul li:hover {
+    transform: none;
+  }
+
+  body:has(.imported-page .course-single) .course-outline .col .brochure-form {
+    position: static;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body:has(.imported-page .course-single) .brochure-form .form {
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+  }
+
+  body:has(.imported-page .course-single) .industry-demand {
+    padding: 2.75rem 1rem;
+  }
+
+  body:has(.imported-page .course-single) .industry-header {
+    margin-bottom: 2rem;
+  }
+
+  body:has(.imported-page .course-single) .industry-header h2 {
+    font-size: clamp(1.75rem, 7vw, 2.4rem);
+    line-height: 1.15;
+  }
+
+  body:has(.imported-page .course-single) .industry-header p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  body:has(.imported-page .course-single) .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+
+  body:has(.imported-page .course-single) .stat-card {
+    min-width: 0;
+    padding: 1rem .65rem;
+    overflow-wrap: anywhere;
+  }
+
+  body:has(.imported-page .course-single) .stat-card h3 {
+    margin-bottom: .5rem;
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+
+  body:has(.imported-page .course-single) .industry-footer {
+    margin-top: 2rem;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(.imported-page .course-single) .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:has(.imported-page .course-single) .course-outline .col ul li {
+    gap: .6rem;
+    padding: .85rem;
+  }
+}
+
 /* Book Demo OTP popup: match the shared Netcoder verification design. */
 #otpModal {
   position: fixed !important;
